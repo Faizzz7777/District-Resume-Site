@@ -93,8 +93,54 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 
 .hero { position: relative; text-align: center; padding: 26px 0 4px; display: grid; justify-items: center; }
 .hero .hi { font-size: 30px; transform: rotate(-4deg); margin-bottom: 8px; }
-.hero .from { font-size: clamp(30px, 8.5vw, 64px); line-height: 1; color: #c4aaff; letter-spacing: .01em; }
-.hero .big { font-size: clamp(56px, 15vw, 120px); text-wrap: balance; margin-top: 4px; text-shadow: 0 6px 30px rgba(32,10,84,.5); }
+/* Headline: pills pop in one by one, then the big line drops in; the whole group fades out and loops */
+.hl { margin: 0; font-weight: inherit; font-size: inherit; display: grid; justify-items: center; }
+.hl-anim { display: grid; justify-items: center; gap: 10px; animation: hlout 7s ease-in-out infinite; }
+.hl-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hl-pills .p { font-family: var(--display); font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 7vw, 48px); line-height: 1; padding: .16em .42em .06em; border-radius: 999px; border: 2.5px solid #ba9cff; background-color: rgba(26,10,84,.55); color: #f6f5f9; box-shadow: 0 6px 20px rgba(26,10,84,.5); }
+.hl-pills .p1 { animation: hlp1 7s ease-out infinite; }
+.hl-pills .p2 { animation: hlp2 7s ease-out infinite; }
+.hl-pills .p3 { animation: hlp3 7s ease-out infinite; }
+.hl-big { display: grid; justify-items: center; font-size: clamp(54px, 15vw, 118px); line-height: .94; text-shadow: 0 6px 30px rgba(32,10,84,.5); }
+.hl-big .l { display: block; white-space: nowrap; }
+.hl-big .l1 { animation: hll1 7s ease-out infinite; }
+.hl-big .l2 { animation: hll2 7s ease-out infinite; }
+@keyframes hlp1 {
+  0%, 3% { opacity: 0; transform: translateY(10px) scale(.6); background-color: #ba9cff; color: #140b33; }
+  5.5% { opacity: 1; transform: translateY(0) scale(1.1); }
+  7% { opacity: 1; transform: translateY(0) scale(1); background-color: #ba9cff; color: #140b33; }
+  11% { background-color: #ba9cff; color: #140b33; }
+  14%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
+}
+@keyframes hlp2 {
+  0%, 11% { opacity: 0; transform: translateY(10px) scale(.6); background-color: #ba9cff; color: #140b33; }
+  13.5% { opacity: 1; transform: translateY(0) scale(1.1); }
+  15% { opacity: 1; transform: translateY(0) scale(1); background-color: #ba9cff; color: #140b33; }
+  19% { background-color: #ba9cff; color: #140b33; }
+  22%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
+}
+@keyframes hlp3 {
+  0%, 19% { opacity: 0; transform: translateY(10px) scale(.6); background-color: #ba9cff; color: #140b33; }
+  21.5% { opacity: 1; transform: translateY(0) scale(1.1); }
+  23% { opacity: 1; transform: translateY(0) scale(1); background-color: #ba9cff; color: #140b33; }
+  27% { background-color: #ba9cff; color: #140b33; }
+  30%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
+}
+@keyframes hll1 {
+  0%, 27% { opacity: 0; transform: translateY(46px) scale(.94); }
+  31% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  33.5%, 100% { opacity: 1; transform: none; }
+}
+@keyframes hll2 {
+  0%, 33% { opacity: 0; transform: translateY(46px) scale(.94); }
+  37% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  39.5%, 100% { opacity: 1; transform: none; }
+}
+@keyframes hlout {
+  0%, 86% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) { .hl-anim, .hl-pills .p, .hl-big .l { animation: none; } }
 .hero p.lede { max-width: 46ch; margin: 16px auto 0; font-size: 16.5px; color: #e4def3; font-weight: 500; }
 .btn-white { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: #ffffff; color: #121018; text-decoration: none; border: 0; cursor: pointer; }
 .btn-white svg { width: 16px; height: 16px; }
@@ -352,8 +398,12 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   <main id="top" class="wrap">
     <div class="hero">
       <div class="hand hi">hi, I'm Faiz</div>
-      <div class="from disp" aria-hidden="true">From Finance Bro</div>
-      <h1 class="disp big"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From Finance Bro </span>to Marketing Girlie <span aria-hidden="true">💅</span></h1>
+      <h1 class="hl disp"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From Finance Bro to Marketing Girlie</span>
+        <span class="hl-anim" aria-hidden="true">
+          <span class="hl-pills"><span class="p p1">From</span><span class="p p2">Finance</span><span class="p p3">Bro</span></span>
+          <span class="hl-big"><span class="l l1">to Marketing</span><span class="l l2">Girlie 💅</span></span>
+        </span>
+      </h1>
       <p class="lede">Spent 2.5 years decoding businesses through ESG research, before switching sides to decode consumers, brands and culture. Currently pursuing my MMS at Sydenham, with a stint in sports ticketing and entertainment at District.</p>
       <a class="btn-white" href="#spotlight">Explore now <svg class="i"><use href="#i-right"/></svg></a>
     </div>
