@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faiz Qureshi portfolio</title>
 <link rel="artifact-thumbnail" href="og.png">
-<meta name="claude:search" content="A dark, mobile-app-style personal portfolio and resume for a marketing student and former ESG analyst, styled like a going-out app. It has a purple banner hero with pill-outlined condensed headline words, a short first-person note with handwritten margin notes, category tiles, a spotlight carousel, filter pills and horizontal card rows for work, roles, certificates, wins and hobbies, a settings-style education list and a contact card.">
-<meta name="description" content="Portfolio of Faiz Qureshi, an MMS Marketing student at SIMSREE in Mumbai who spent two and a half years in ESG research before switching to marketing. Campaign decks, roles, certificates and wins.">
+<meta name="claude:search" content="A dark, mobile-app-style personal portfolio for Faiz Qureshi, a former ESG analyst now studying marketing and open to Growth, Marketing Strategy, Business Strategy and Founder\'s Office roles. It has an animated headline, a spotlight carousel of three projects, a numbers section, filterable work, roles, certificates and wins rows, an off-the-clock section, education and toolkit, and a contact card.">
+<meta name="description" content="Faiz Qureshi spent 2.5 years taking companies apart through ESG research, then got curious about the people buying from them. MMS Marketing at SIMSREE, Mumbai. Open to Growth, Marketing Strategy, Business Strategy and Founder's Office roles.">
 <meta name="author" content="Faiz Qureshi">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#170b33">
@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="Faiz Qureshi">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Faiz Qureshi: From Finance Bro to Marketing Girlie">
-<meta property="og:description" content="MMS Marketing student in Mumbai. Campaign decks, roles, certificates and wins.">
+<meta property="og:description" content="2.5 years in ESG research, now MMS Marketing at SIMSREE. Open to Growth, Strategy and Founder's Office roles.">
 <meta property="og:image" content="https://faizzz7777.github.io/District-Resume-Site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Faiz Qureshi, from Finance Bro to Marketing Girlie, on a violet banner">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Faiz Qureshi: From Finance Bro to Marketing Girlie">
-<meta name="twitter:description" content="MMS Marketing student in Mumbai. Campaign decks, roles, certificates and wins.">
+<meta name="twitter:description" content="2.5 years in ESG research, now MMS Marketing at SIMSREE. Open to Growth, Strategy and Founder's Office roles.">
 <meta name="twitter:image" content="https://faizzz7777.github.io/District-Resume-Site/og.png">
 <meta name="twitter:image:alt" content="Faiz Qureshi, from Finance Bro to Marketing Girlie, on a violet banner">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23642fe0'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%23fff'%3EFQ%3C/text%3E%3C/svg%3E">
@@ -175,7 +175,8 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 .spot h3 { font-size: 21px; line-height: 1.15; font-weight: 800; }
 .spot p { font-size: 14px; color: #cfcadb; }
 .spot .go { font-size: 14px; font-weight: 700; color: var(--lav); }
-.spot.win { background: linear-gradient(160deg, #743ff0 0%, #713de9 9%, #6837d8 18%, #5b2fc0 27%, #4c26a4 36%, #3d1e87 45%, #30166f 54%, #27105e 63%, #240e57 72%); cursor: default; }
+.spot.win[data-gallery] { cursor: pointer; text-align: left; }
+.spot.win { background: linear-gradient(160deg, #743ff0 0%, #713de9 9%, #6837d8 18%, #5b2fc0 27%, #4c26a4 36%, #3d1e87 45%, #30166f 54%, #27105e 63%, #240e57 72%); }
 .spot.win::after { display: none; }
 .spot.win .bigno { position: absolute; left: 16px; top: 10px; font-size: 150px; color: rgba(255,255,255,.16); }
 .spot.win .trophy { position: absolute; right: 18px; top: 22px; width: 60px; height: 60px; color: #ffffff; stroke-width: 1.4; }
@@ -425,7 +426,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 <div class="wrap">
 
   <section id="spotlight">
-    <div class="head"><div><h2>In the spotlight</h2><p>The work I'd show you first</p></div><span class="hand">start with the District deck</span></div>
+    <div class="head"><div><h2>In the spotlight</h2><p>Start here. These have the best stories.</p></div><span class="hand">start with the 7am slide</span></div>
     <div class="row">
       <button class="spot" type="button" data-gallery="district" data-index="0" aria-label="Open District Health and Fitness slides">
         <img src="img/district-01.jpg" alt="">
@@ -433,41 +434,46 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       </button>
       <button class="spot" type="button" data-gallery="nykaa" data-index="0" aria-label="Open Nykaa strategy slides">
         <img src="img/nykaa-3.jpg" alt="">
-        <span class="txt"><span class="tag">Community and retail</span><h3>Nykaa, community as a growth engine</h3><p>Six event formats, one QR loop tying events to the app.</p><span class="go">View 6 slides</span></span>
+        <span class="txt"><span class="tag">Brand-led growth</span><h3>Nykaa: community as a growth engine</h3><p>Six event formats, one QR loop from the event to the app.</p><span class="go">View 6 slides</span></span>
       </button>
-      <div class="spot win">
-        <span class="bigno disp">1st</span>
-        <svg class="i trophy"><use href="#i-trophy"/></svg>
-        <span class="txt"><span class="tag">Case competition</span><h3>Won the XLRI Fulcrum Case Competition</h3><p>First place, 2025.</p></span>
-      </div>
+      <button class="spot win" type="button" data-gallery="crypto" data-index="0" aria-label="Open the cryptocurrency research cover">
+        <span class="bigno disp">~60</span>
+        <svg class="i trophy"><use href="#i-book"/></svg>
+        <span class="txt"><span class="tag">Research</span><h3>Cryptocurrency: Tweets and Beyond</h3><p>Why do people buy what they barely understand? Sixty pages and a survey later, some answers.</p><span class="go">View cover</span></span>
+      </button>
     </div>
 
     <div class="note">
       <span class="tape" aria-hidden="true"></span>
-      <h3>A quick note before you scroll</h3>
-      <p>I started out reading company filings. At Morningstar I wrote <mark>500+ ESG research reports</mark>, and at SG Analytics I built a Python integration that cut pre-research time by <mark>about 40%</mark>. Then I moved into marketing, and this year I've worked on strategy at Aptia and on sports ticketing campaigns at District.</p>
-      <p>This page is the short version. If anything here is useful to you, I'd love to hear from you.</p>
+      <h3>I started by studying businesses</h3>
+      <p>Two and a half years of reading company filings: <mark>500+ ESG research reports</mark> and a Python integration that cut pre-research time by <mark>about 40%</mark>. By the end I knew how businesses work. What I wanted to know was why people choose them.</p>
+      <p>So I moved to marketing. An MMS at SIMSREE, process and strategy work at Aptia, sports ticketing campaigns at District. The question changed from "what does the report say?" to "what makes someone show up?" This page is the short version. The long version is a conversation.</p>
       <div class="hand sign">Faiz</div>
     </div>
 
     <div class="offer">
-      <div><b>Right now: MMS Marketing at SIMSREE</b><small>Sydenham Institute of Management Studies, batch of 2027</small></div>
+      <div><b>Open to Growth, Strategy and Founder's Office roles</b><small>Currently: MMS in Marketing, SIMSREE (Sydenham), batch of 2027</small></div>
       <span class="pct" aria-hidden="true"><svg class="i"><use href="#i-edu"/></svg></span>
     </div>
   </section>
 
   <section id="numbers">
-    <div class="head"><div><h2>By the numbers</h2><p>From research desks and campaign rooms</p></div><span class="hand">three of these are from my ESG years</span></div>
+    <div class="head"><div><h2>Numbers with receipts</h2><p>I like a claim I can show my working for.</p></div><span class="hand">four are from my ESG years</span></div>
     <div class="nums">
-      <div class="num"><b>500+</b><small>ESG research reports in 20 months</small></div>
-      <div class="num"><b>~40%</b><small>Faster pre-research with a Python integration</small></div>
-      <div class="num"><b>Rank 1</b><small>B.F.M. batch, 9.95 GPA</small></div>
-      <div class="num"><b>60+</b><small>ESG metrics per company assessment</small></div>
+      <div class="num"><b>500+</b><small>ESG reports in 20 months. Pattern-spotting at volume.</small></div>
+      <div class="num"><b>~40%</b><small>Less pre-research time, with a Python integration. I fix slow processes.</small></div>
+      <div class="num"><b>60+</b><small>ESG metrics scored per company, qualitative and quantitative.</small></div>
+      <div class="num"><b>2.5 yrs</b><small>Reading how companies work, before studying why people buy.</small></div>
+      <div class="num"><b>1st</b><small>XLRI Fulcrum Case Competition, 2025. Strategy, tested against the field.</small></div>
+      <div class="num"><b>Rank 1</b><small>B.F.M. batch, 2021. Consistency, on the record.</small></div>
+      <div class="num"><b>9.95</b><small>GPA in B.F.M., alongside the rank.</small></div>
+      <div class="num"><b>Top 2</b><small>Futsal: winners in 2025, runners-up in 2026. Still hungry.</small></div>
     </div>
+    <!-- TODO (Faiz): add verified District numbers here, e.g. tickets sold, sell-through %, vendor savings. Left out on purpose until you confirm them. -->
   </section>
 
   <section id="work">
-    <div class="head"><div><h2>Work <svg class="i"><use href="#i-right"/></svg></h2><p>Decks, campaigns and research</p></div></div>
+    <div class="head"><div><h2>Work <svg class="i"><use href="#i-right"/></svg></h2><p>Business problems, taken seriously. Slides were just the delivery format.</p></div></div>
     <div class="pills" data-filter="#row-work">
       <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
       <button class="pill" type="button" aria-pressed="false" data-f="strategy">Strategy</button>
@@ -477,22 +483,22 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
     <div class="row" id="row-work">
       <article class="poster wide" data-cat="strategy campaign">
         <button class="img" type="button" data-gallery="district" data-index="0" aria-label="Open District Health and Fitness"><img src="img/district-01.jpg" alt="District Health and Fitness title slide" loading="lazy"><span class="badge p">10 slides</span></button>
-        <div class="b"><h3>District Health and Fitness</h3><p>A fitness vertical built on runs, office circuits and day passes</p></div>
+        <div class="b"><h3>District Health and Fitness</h3><p>The gap: District owns 7pm, not 7am. The move: free weekly runs as the funnel, office circuits and gym day passes as the revenue, and cross-sell to dining, events and stores to make it compound.</p></div>
       </article>
       <article class="poster wide" data-cat="strategy campaign">
         <button class="img" type="button" data-gallery="nykaa" data-index="0" aria-label="Open Nykaa strategy"><img src="img/nykaa-3.jpg" alt="Nykaa community event concepts" loading="lazy"><span class="badge">6 slides</span></button>
-        <div class="b"><h3>Nykaa community strategy</h3><p>White space, six formats and a roadmap with KPIs</p></div>
+        <div class="b"><h3>Nykaa community strategy</h3><p>The gap: Nykaa is strong on shopping and content, light on community. The move: six event formats tied to the app by QR codes, with a roadmap and KPIs. The thinking: community lifts loyalty and referrals, and brings in data.</p></div>
       </article>
       <article class="poster" data-cat="research">
         <button class="img contain" type="button" data-gallery="crypto" data-index="0" aria-label="Open research cover"><img src="img/crypto-01.jpg" alt="Cryptocurrency: Tweets and Beyond cover" loading="lazy"><span class="badge k">~60 pages</span></button>
-        <div class="b"><h3>Cryptocurrency: Tweets and Beyond</h3><p>Independent academic research project</p></div>
+        <div class="b"><h3>Cryptocurrency: Tweets and Beyond</h3><p>The question: why do people invest in what they barely understand? Covers how crypto works and how India treats it, plus a primary survey on trust and investor behaviour.</p></div>
       </article>
     </div>
     <button class="explore" type="button" data-expand="#row-work" data-label="work">Explore all work <svg class="i"><use href="#i-right"/></svg></button>
   </section>
 
   <section id="roles">
-    <div class="head"><div><h2>Roles <svg class="i"><use href="#i-right"/></svg></h2><p>Where I've worked, newest first</p></div></div>
+    <div class="head"><div><h2>Roles <svg class="i"><use href="#i-right"/></svg></h2><p>Where I've worked, and what each place taught me</p></div></div>
     <div class="pills" data-filter="#row-roles">
       <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
       <button class="pill" type="button" aria-pressed="false" data-f="marketing">Marketing</button>
@@ -503,10 +509,10 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <article class="role r1" data-cat="marketing">
         <div class="cover"><b class="disp">District</b><span class="badge">Oct to Nov 2026</span></div>
         <div class="rb">
-          <h3>Sports Marketing Intern</h3><div class="meta">Campaign execution, vendors, ticket sales</div>
+          <h3>Sports Marketing Intern</h3><div class="meta">Where strategy meets the ticket queue: getting campaigns out the door and finding out what makes people show up.</div>
           <ul>
-            <li>Supported end-to-end campaign execution across social, design, CRM and client management, overseeing sell-through, visitor profiling and reporting to drive ticket sales.</li>
-            <li>Led vendor coordination for online activations (digital ads, meme and Reddit seeding), including price negotiation and scope-of-work finalisation.</li>
+            <li>Supported campaigns end to end across social, design, CRM and client management, overseeing sell-through, visitor profiling and reporting to drive ticket sales.</li>
+            <li>Led vendor coordination for online activations: digital ads, meme and Reddit seeding. Negotiated prices and locked scopes of work.</li>
           </ul>
           <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
         </div>
@@ -514,11 +520,11 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <article class="role r2" data-cat="strategy">
         <div class="cover"><b class="disp">Aptia Group</b><span class="badge">Feb to Oct 2026</span></div>
         <div class="rb">
-          <h3>Strategy and Innovation Intern</h3><div class="meta">Process redesign, validation, UX</div>
+          <h3>Strategy and Innovation Intern</h3><div class="meta">Where I learned that a clean process is a product too: structured problem-solving, with the user in mind.</div>
           <ul>
-            <li><b>System validation.</b> Led 3 regression test cycles, flagged error-prone areas in system logic and deployed optimised builds that cut operational errors.</li>
-            <li><b>Process innovation.</b> Redesigned the Bereavement claims process, restructuring page-level workflow logic to remove duplicate and unprocessed requests.</li>
-            <li><b>UX and service delivery.</b> Gated the Continue action behind successful field checks, removing a root cause of user errors in a live process.</li>
+            <li><b>System validation.</b> Led 3 regression test cycles, flagged error-prone areas in the system logic and deployed optimised builds that cut operational errors.</li>
+            <li><b>Process innovation.</b> Redesigned the Bereavement claims process and restructured the page-level workflow logic, removing duplicate and unprocessed requests.</li>
+            <li><b>UX and service delivery.</b> Gated the Continue action behind successful field checks, which removed a root cause of user errors in a live process.</li>
           </ul>
           <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
         </div>
@@ -526,12 +532,12 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <article class="role r3" data-cat="esg">
         <div class="cover"><b class="disp">SG Analytics</b><span class="badge">Apr 2024 to Jan 2025</span></div>
         <div class="rb">
-          <h3>Senior Analyst, ESG Services</h3><div class="meta">ESG assessments, SOPs, Python automation</div>
+          <h3>Senior Analyst, ESG Services</h3><div class="meta">Where I learned that research scales when the process does: analytical rigour, a clear SOP and a bit of automation.</div>
           <ul>
             <li>Worked on an ESG analytics initiative with a Copenhagen-based fintech startup, improving LLM reliability by reducing AI hallucinations.</li>
-            <li>Ran ESG assessments across industries using 60+ qualitative and quantitative metrics, and screened companies negatively across indices.</li>
-            <li>Wrote an integrated SOP and structured research pipeline for faster, more consistent research.</li>
-            <li>Implemented a Python-based integration for pre-research, cutting turnaround by about 40%.</li>
+            <li>Assessed companies across industries on 60+ qualitative and quantitative ESG metrics, and screened them negatively across indices.</li>
+            <li>Wrote an integrated SOP and a structured research pipeline, so the research ran faster and more consistently.</li>
+            <li>Implemented a Python-based integration for pre-research that cut turnaround by about 40%.</li>
           </ul>
           <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
         </div>
@@ -539,9 +545,9 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <article class="role r4" data-cat="esg">
         <div class="cover"><b class="disp">Morningstar</b><span class="badge">Feb 2022 to Oct 2023</span></div>
         <div class="rb">
-          <h3>Research Associate 1, Morningstar India</h3><div class="meta">EU Taxonomy, 500+ reports, 6 sectors</div>
+          <h3>Research Associate 1, Morningstar India</h3><div class="meta">Where I learned how companies really make their money, one filing at a time.</div>
           <ul>
-            <li>Reviewed corporate filings across 6 sectors for EU Taxonomy eligibility and climate change mitigation and adaptation alignment, to determine green revenues.</li>
+            <li>Reviewed corporate filings across 6 sectors for EU Taxonomy eligibility and climate change mitigation and adaptation alignment, to work out how much of a company's revenue is green.</li>
             <li>Produced 500+ ESG research reports in 20 months, mapping company activities to the EU Taxonomy's environmental objectives.</li>
             <li>Worked with cross-functional teams on better data collection frameworks and process improvements.</li>
           </ul>
@@ -553,7 +559,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   </section>
 
   <section id="certs">
-    <div class="head"><div><h2>Certificates <svg class="i"><use href="#i-right"/></svg></h2><p>Tap a card to open it</p></div></div>
+    <div class="head"><div><h2>Certificates <svg class="i"><use href="#i-right"/></svg></h2><p>Proof that curiosity occasionally comes with certificates.</p></div></div>
     <div class="pills" data-filter="#row-certs">
       <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
       <button class="pill" type="button" aria-pressed="false" data-f="finance">Finance</button>
@@ -573,7 +579,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   </section>
 
   <section id="wins">
-    <div class="head"><div><h2>Wins <svg class="i"><use href="#i-right"/></svg></h2><p>Competitions, sport and academics</p></div><span class="hand">I play the sport too, not just sell tickets for it</span></div>
+    <div class="head"><div><h2>Wins <svg class="i"><use href="#i-right"/></svg></h2><p>Things I competed for and worked towards</p></div><span class="hand">I play the sport too, not just sell tickets for it</span></div>
     <div class="pills" data-filter="#row-wins">
       <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
       <button class="pill" type="button" aria-pressed="false" data-f="case">Case comps</button>
@@ -582,11 +588,11 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <button class="pill" type="button" aria-pressed="false" data-f="service">Service and stage</button>
     </div>
     <div class="row" id="row-wins">
-      <article class="winc g1" data-cat="case"><div class="art"><b class="disp">1st</b></div><div class="wb"><h3>XLRI Fulcrum Case Competition</h3><p>First place, 2025</p></div></article>
-      <article class="winc g2" data-cat="sport"><button class="art" type="button" data-gallery="certs" data-index="6" aria-label="Open Futsal 2025 certificate"><img src="img/futsal.jpg" alt="Futsal 2025 certificate" loading="lazy"></button><div class="wb"><h3>Futsal 2025 winner</h3><p>SIMSREE football tournament</p></div></article>
-      <article class="winc g3" data-cat="sport"><div class="art"><b class="disp sm">Runner<br>up</b></div><div class="wb"><h3>Futsal 2026</h3><p>Second place</p></div></article>
-      <article class="winc g5" data-cat="academic"><div class="art"><b class="disp">#1</b></div><div class="wb"><h3>Rank 1, B.F.M. 2021</h3><p>9.95 GPA and the P. V. Subramanian Award</p></div></article>
-      <article class="winc g4" data-cat="service"><div class="art"><b class="disp sm">Club<br>senior</b></div><div class="wb"><h3>Research and Consulting Club</h3><p>Senior Member, SIMSREE</p></div></article>
+      <article class="winc g1" data-cat="case"><div class="art"><b class="disp">1st</b></div><div class="wb"><h3>XLRI Fulcrum Case Competition</h3><p>First place, 2025. Strategy, tested against the competition.</p></div></article>
+      <article class="winc g2" data-cat="sport"><button class="art" type="button" data-gallery="certs" data-index="6" aria-label="Open Futsal 2025 certificate"><img src="img/futsal.jpg" alt="Futsal 2025 certificate" loading="lazy"></button><div class="wb"><h3>Futsal 2025 winner</h3><p>SIMSREE football tournament. We won it.</p></div></article>
+      <article class="winc g3" data-cat="sport"><div class="art"><b class="disp sm">Runner<br>up</b></div><div class="wb"><h3>Futsal 2026</h3><p>Runner-up. Silver, and a reason to go again.</p></div></article>
+      <article class="winc g5" data-cat="academic"><div class="art"><b class="disp">#1</b></div><div class="wb"><h3>Rank 1, B.F.M. 2021</h3><p>9.95 GPA and the P. V. Subramanian Award. Consistency, with paperwork.</p></div></article>
+      <article class="winc g4" data-cat="service"><div class="art"><b class="disp sm">Club<br>senior</b></div><div class="wb"><h3>Research and Consulting Club</h3><p>Senior Member, SIMSREE. Where I go to argue about business problems.</p></div></article>
       <article class="winc g1" data-cat="service"><div class="art"><b class="disp sm">2x<br>service</b></div><div class="wb"><h3>HelpAge India</h3><p>Two certificates for raising funds for the elderly. Also performed drama and dance at the International Children's Festival of Performing Arts.</p></div></article>
     </div>
     <button class="explore" type="button" data-expand="#row-wins" data-label="wins">Explore all wins <svg class="i"><use href="#i-right"/></svg></button>
@@ -595,15 +601,15 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   <section id="offclock">
     <div class="head"><div><h2>Off the clock</h2><p>The bits that don't fit on a CV</p></div></div>
     <div class="row">
-      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #784fd8 0%, #754cd4 12.5%, #6d45c9 25%, #613bba 37.5%, #542fa9 50%, #462398 62.5%, #3a1989 75%, #32127e 87.5%, #2f0f7a 100%)"><svg class="i"><use href="#i-ball"/></svg></span><b>Futsal</b><small>Won in 2025, runners-up in 2026</small></div>
-      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #8956ff 0%, #8553fb 12.5%, #7c4aef 25%, #6f3edf 37.5%, #6030cc 50%, #5023ba 62.5%, #4317aa 75%, #3a0e9e 87.5%, #360b9a 100%)"><svg class="i"><use href="#i-bat"/></svg></span><b>Cricket</b><small>A sport I really enjoy</small></div>
-      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #9a6fff 0%, #966bfc 12.5%, #8c60f3 25%, #7e52e7 37.5%, #6e40d9 50%, #5e2fcb 62.5%, #5021bf 75%, #4616b6 87.5%, #4212b3 100%)"><svg class="i"><use href="#i-play"/></svg></span><b>Anime</b><small>A big favourite of mine</small></div>
-      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #8d5cff 0%, #8958fc 12.5%, #804ef5 25%, #733fec 37.5%, #642ee0 50%, #541dd5 62.5%, #470ecc 75%, #3e04c5 87.5%, #3a00c2 100%)"><svg class="i"><use href="#i-cube"/></svg></span><b>Rubik's cube</b><small>Still learning to solve it</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #784fd8 0%, #754cd4 12.5%, #6d45c9 25%, #613bba 37.5%, #542fa9 50%, #462398 62.5%, #3a1989 75%, #32127e 87.5%, #2f0f7a 100%)"><svg class="i"><use href="#i-ball"/></svg></span><b>Futsal</b><small>Won in 2025, runners-up in 2026. Yes, I will bring it up.</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #8956ff 0%, #8553fb 12.5%, #7c4aef 25%, #6f3edf 37.5%, #6030cc 50%, #5023ba 62.5%, #4317aa 75%, #3a0e9e 87.5%, #360b9a 100%)"><svg class="i"><use href="#i-bat"/></svg></span><b>Cricket</b><small>Best enjoyed with strong opinions on the playing XI.</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #9a6fff 0%, #966bfc 12.5%, #8c60f3 25%, #7e52e7 37.5%, #6e40d9 50%, #5e2fcb 62.5%, #5021bf 75%, #4616b6 87.5%, #4212b3 100%)"><svg class="i"><use href="#i-play"/></svg></span><b>Anime</b><small>A big favourite. Spoilers are a hostile act.</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg, #8d5cff 0%, #8958fc 12.5%, #804ef5 25%, #733fec 37.5%, #642ee0 50%, #541dd5 62.5%, #470ecc 75%, #3e04c5 87.5%, #3a00c2 100%)"><svg class="i"><use href="#i-cube"/></svg></span><b>Rubik's cube</b><small>Still learning to solve it. Currently losing, politely.</small></div>
     </div>
   </section>
 
   <section id="edu">
-    <div class="head"><div><h2>Education and toolkit</h2><p>What I studied and what I use</p></div></div>
+    <div class="head"><div><h2>Education and toolkit</h2><p>What I studied, and what I reach for</p></div></div>
     <div class="cols">
       <div class="grp">
         <h3>Education</h3>
@@ -617,8 +623,9 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <div class="grp">
         <h3>Toolkit</h3>
         <div class="list">
-          <div class="chips"><span class="lab">Tools</span><span class="chip">Power BI</span><span class="chip">MS Excel</span><span class="chip">MS PowerPoint</span><span class="chip">MS Word</span></div>
-          <div class="chips"><span class="lab">Strengths</span><span class="chip">Analytical thinking</span><span class="chip">Resilience</span><span class="chip">Collaboration</span></div>
+          <div class="chips"><span class="lab">Analyse</span><span class="chip">Power BI</span><span class="chip">MS Excel</span></div>
+          <div class="chips"><span class="lab">Communicate</span><span class="chip">MS PowerPoint</span><span class="chip">MS Word</span></div>
+          <div class="chips"><span class="lab">How I work</span><span class="chip">Analytical thinking</span><span class="chip">Resilience</span><span class="chip">Collaboration</span></div>
           <div class="chips"><span class="lab">Languages</span><span class="chip">English</span><span class="chip">Hindi</span><span class="chip">Marathi</span></div>
         </div>
       </div>
@@ -626,9 +633,9 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   </section>
 
   <div class="contact" id="contact">
-    <h2 class="disp">Say hello</h2>
-    <p>I'm open to marketing, strategy and research roles. If you'd like to talk, write to me and I'll get back to you.</p>
-    <span class="hand">email is the fastest way to reach me</span>
+    <h2 class="disp">Got a growth problem? Let's talk.</h2>
+    <p>I'm looking at Growth, Marketing Strategy, Business Strategy and Founder's Office roles. Bring the messy problem, the odd metric, the thing that isn't working yet. I like those.</p>
+    <span class="hand">email is the fastest way in</span>
     <div class="acts">
       <a class="btn-white" href="mailto:faizqureshi635@gmail.com">Email me</a>
       <a class="btn-line" href="https://www.linkedin.com/in/faizahmed-qureshi" target="_blank" rel="noopener">LinkedIn</a>
@@ -652,7 +659,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <div class="bigav" aria-hidden="true" style="--img:url(img/faiz-avatar.jpg)"></div>
       <h2 id="pname">Faiz Qureshi</h2>
       <p>MMS Marketing, SIMSREE · Mumbai</p>
-      <div class="hand">thanks for stopping by</div>
+      <div class="hand">pull up a chair</div>
     </div>
     <div class="grp">
       <h3>Get in touch</h3>
@@ -665,7 +672,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <h3>My work</h3>
       <div class="list">
         <a class="li" href="#spotlight" data-close><svg class="i"><use href="#i-spark"/></svg><span><b>In the spotlight</b></span><svg class="i"><use href="#i-right"/></svg></a>
-        <a class="li" href="#work" data-close><svg class="i"><use href="#i-work"/></svg><span><b>Decks and campaigns</b></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="#work" data-close><svg class="i"><use href="#i-work"/></svg><span><b>Strategy decks and campaigns</b></span><svg class="i"><use href="#i-right"/></svg></a>
         <a class="li" href="#roles" data-close><svg class="i"><use href="#i-roles"/></svg><span><b>Roles</b></span><svg class="i"><use href="#i-right"/></svg></a>
       </div>
     </div>
