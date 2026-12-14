@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faiz Qureshi portfolio</title>
+<meta name="claude:search" content="A dark, mobile-app-style personal portfolio and resume for a marketing student and former ESG analyst, styled like a going-out app. It has a purple banner hero with pill-outlined condensed headline words, a short first-person note with handwritten margin notes, category tiles, a spotlight carousel, filter pills and horizontal card rows for work, roles, certificates, wins and hobbies, a settings-style education list and a contact card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Type: Figtree is the closest free match to the District app's UI face (Okra, Zomato's in-house font).
+   Archivo Condensed Black stands in for the heavy condensed banner type. Caveat is for my handwritten notes. */
+:root {
+  --bg: #0d0c11;
+  --card: #18171d;
+  --card2: #222029;
+  --line: #2c2a34;
+  --text: #f6f5f9;
+  --muted: #a19fab;
+  --dim: #77747f;
+  --lav: #b69cff;
+  --violet: #7b4dff;
+  --deep: #2a1466;
+  --green: #22a45d;
+  --ui: "Figtree", "Okra", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Archivo", "Arial Narrow", "Figtree", sans-serif;
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 500 16px/1.55 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font-family: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lav); outline-offset: 2px; border-radius: 8px; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+section { padding-top: 40px; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.disp { font-family: var(--display); font-stretch: 72%; font-weight: 900; text-transform: uppercase; line-height: .92; letter-spacing: .005em; }
+.hand { font-family: var(--hand); font-weight: 600; color: var(--lav); line-height: 1.1; }
+
+/* Top band: the purple glow the app puts behind its header and banner */
+.band { position: relative; margin-top: -64px; padding-top: 64px; background: linear-gradient(180deg, #2c1670 0%, #1f1052 38%, #140b33 66%, var(--bg) 100%); padding-bottom: 26px; overflow: hidden; }
+.band::before { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 120px; background: radial-gradient(circle at 1.5px 1.5px, rgba(182,156,255,.28) 1.4px, transparent 1.6px) 0 0 / 14px 14px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, transparent); mask-image: linear-gradient(180deg, transparent, #000 40%, transparent); pointer-events: none; }
+.top { position: sticky; top: 0; z-index: 40; transition: background .25s; }
+.top.solid { background: rgba(20,11,51,.92); backdrop-filter: blur(12px); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+.loc { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.loc .pin { color: #d7d2e6; }
+.loc b { display: flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.loc b svg { width: 16px; height: 16px; }
+.loc small { display: block; color: #c9c3da; font-size: 13px; font-weight: 500; }
+.top-right { display: flex; align-items: center; gap: 10px; }
+.status { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #3ee07e; box-shadow: 0 0 0 4px rgba(62,224,126,.18); }
+.avatar { cursor: pointer; padding: 0; color: #fff; font-family: inherit; transition: transform .15s; width: 42px; height: 42px; border-radius: 50%; background: var(--img, none) center/cover, linear-gradient(135deg, #8d6bff, #4a22c4); display: grid; place-items: center; font-weight: 800; font-size: 14px; border: 2px solid rgba(255,255,255,.7); }
+.top-nav { display: none; gap: 2px; }
+.top-nav a { font-size: 14px; font-weight: 600; text-decoration: none; color: #cfc8e2; padding: 8px 12px; border-radius: 999px; }
+.top-nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+.hero { position: relative; text-align: center; padding: 26px 0 4px; display: grid; justify-items: center; }
+.hero .hi { font-size: 30px; transform: rotate(-4deg); margin-bottom: 8px; }
+.pills-big { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; position: relative; }
+.pills-big span { font-size: clamp(34px, 8.6vw, 64px); padding: .1em .32em .04em; border: 3px solid #a57bff; border-radius: 999px; box-shadow: 0 0 22px rgba(165,123,255,.35), inset 0 0 12px rgba(165,123,255,.2); }
+.pills-big .spark { position: absolute; left: -26px; top: -18px; width: 30px; height: 30px; color: #fff; }
+.hero .big { font-size: clamp(64px, 17vw, 136px); margin-top: 4px; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+.hero p.lede { max-width: 46ch; margin: 16px auto 0; font-size: 16.5px; color: #e4def3; font-weight: 500; }
+.btn-white { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: #fff; color: #141018; text-decoration: none; border: 0; cursor: pointer; }
+.btn-white svg { width: 16px; height: 16px; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 26px; }
+.tile { position: relative; display: grid; gap: 2px; padding: 12px 12px 13px; border-radius: 16px; background: rgba(24,23,29,.82); border: 1px solid rgba(255,255,255,.07); text-decoration: none; text-align: center; transition: transform .2s, border-color .2s; }
+.tile:hover { transform: translateY(-3px); border-color: rgba(182,156,255,.5); }
+.tile .ic { justify-self: center; width: 50px; height: 50px; margin-bottom: 6px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--g); box-shadow: 0 8px 18px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.25); }
+.tile b { font-size: 15px; font-weight: 700; }
+.tile small { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+
+.head { margin-bottom: 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.head h2 { display: flex; align-items: center; gap: 4px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.head h2 svg { width: 20px; height: 20px; }
+.head p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.head .hand { font-size: 22px; transform: rotate(-3deg); text-align: right; flex: none; max-width: 15ch; }
+
+.row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+.row::-webkit-scrollbar { display: none; }
+.row > * { flex: none; scroll-snap-align: start; }
+.row.expanded { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; }
+.row > .hide { display: none; }
+
+/* Spotlight */
+.spot { width: min(80vw, 310px); border-radius: 20px; overflow: hidden; position: relative; aspect-ratio: 3 / 4; background: linear-gradient(180deg, #24124f, #0d0c11 78%); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; padding: 0; text-align: left; cursor: pointer; }
+.spot img { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left center; }
+.spot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(13,12,17,.8) 72%, var(--bg)); }
+.spot .txt { position: relative; z-index: 1; padding: 18px; display: grid; gap: 6px; }
+.spot .tag { justify-self: start; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+.spot h3 { font-size: 21px; line-height: 1.15; font-weight: 800; }
+.spot p { font-size: 14px; color: #cfcadb; }
+.spot .go { font-size: 14px; font-weight: 700; color: var(--lav); }
+.spot.win { background: linear-gradient(160deg, #6c3ff0, #1f0e57 72%); cursor: default; }
+.spot.win::after { display: none; }
+.spot.win .bigno { position: absolute; left: 16px; top: 10px; font-size: 150px; color: rgba(255,255,255,.16); }
+.spot.win .trophy { position: absolute; right: 18px; top: 22px; width: 60px; height: 60px; color: #fff; stroke-width: 1.4; }
+
+/* Note from me */
+.note { position: relative; margin-top: 18px; padding: 20px 20px 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 10px; }
+.note h3 { font-size: 18px; font-weight: 700; }
+.note p { color: #d9d5e3; font-size: 16px; max-width: 64ch; }
+.note .sign { font-size: 34px; margin-top: 2px; transform: rotate(-3deg); transform-origin: left; }
+.note .tape { position: absolute; top: -10px; right: 26px; width: 74px; height: 22px; background: rgba(182,156,255,.35); transform: rotate(6deg); border-radius: 3px; }
+
+.offer { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-radius: 18px; background: linear-gradient(100deg, #0d4a2a, #138a4a 72%, #27b765); }
+.offer b { display: block; font-size: 17px; font-weight: 800; }
+.offer small { display: block; font-size: 14px; opacity: .92; }
+.offer .pct { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; flex: none; }
+
+.nums { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.num { padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 2px; }
+.num b { font-family: var(--display); font-stretch: 75%; font-weight: 900; font-size: 40px; line-height: 1; }
+.num small { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+.pills { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 0 16px; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill { flex: none; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1px solid #3a3842; color: #e8e6ee; cursor: pointer; }
+.pill[aria-pressed="true"] { background: #2b2933; border: 1.5px solid #f1eff6; }
+
+.poster { width: min(62vw, 236px); background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; align-self: flex-start; }
+.poster .img { position: relative; aspect-ratio: 4 / 5; border: 0; padding: 0; cursor: pointer; display: block; width: 100%; background: #000; overflow: hidden; }
+.poster .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.poster .img:hover img { transform: scale(1.05); }
+.poster .img.contain img { object-fit: contain; }
+.badge { position: absolute; right: 10px; top: 10px; font-size: 12.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--green); color: #fff; }
+.badge.p { background: var(--violet); }
+.badge.k { background: rgba(0,0,0,.72); }
+.poster .b { padding: 12px 14px 15px; display: grid; gap: 3px; }
+.poster h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.poster p { font-size: 13.5px; color: var(--muted); }
+.poster.wide { width: min(84vw, 360px); }
+.poster.wide .img { aspect-ratio: 16 / 9; }
+.poster.cert { width: min(70vw, 272px); }
+.poster.cert .img { aspect-ratio: 4 / 3; background: #fff; }
+.poster.cert .img img { object-fit: contain; padding: 4px; }
+
+.role { width: min(82vw, 336px); background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; align-self: flex-start; }
+.role .cover { position: relative; aspect-ratio: 16 / 8; display: flex; align-items: flex-end; padding: 14px; background: var(--img, none) center/cover, var(--g); overflow: hidden; }
+.role .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.55)); }
+.role .cover b { position: relative; z-index: 1; font-size: 36px; }
+.role .cover .badge { top: 12px; left: auto; right: 12px; bottom: auto; z-index: 1; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); }
+.role .rb { padding: 14px 16px 16px; display: grid; gap: 6px; }
+.role h3 { font-size: 16.5px; font-weight: 700; }
+.role .meta { font-size: 14px; color: var(--muted); }
+.role ul { display: none; gap: 9px; margin-top: 4px; font-size: 14.5px; color: #dbd7e6; }
+.role ul li { padding-left: 16px; position: relative; }
+.role ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--lav); }
+.role.open ul { display: grid; }
+.role .more { justify-self: start; margin-top: 2px; padding: 4px 0; font-size: 14.5px; font-weight: 700; color: var(--lav); background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.role .more svg { width: 16px; height: 16px; }
+.r1 { --g: linear-gradient(135deg, #7b4dff, #22105c); }
+.r2 { --g: linear-gradient(135deg, #129c95, #073a45); }
+.r3 { --g: linear-gradient(135deg, #f0772c, #6e1c0a); }
+.r4 { --g: linear-gradient(135deg, #e0498f, #46103a); }
+
+.explore { margin-top: 12px; width: 100%; padding: 13px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 4px; }
+.explore:hover { border-color: #f1eff6; }
+.explore svg { width: 16px; height: 16px; }
+
+.winc { width: min(66vw, 236px); border-radius: 18px; background: var(--card); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; align-self: flex-start; }
+.winc .art { aspect-ratio: 1 / 1; position: relative; display: grid; place-items: center; background: var(--g); overflow: hidden; border: 0; padding: 0; width: 100%; color: #fff; }
+.winc .art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.14) 1.3px, transparent 1.5px) 0 0 / 14px 14px; pointer-events: none; }
+.winc .art b { position: relative; z-index: 1; font-size: 104px; text-align: center; }
+.winc .art b.sm { font-size: 52px; }
+.winc .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.winc button.art { cursor: pointer; }
+.tile .ic.photo { display: block; width: 68px; height: 68px; overflow: hidden; background: #fff; border: 2px solid rgba(255,255,255,.85); }
+.tile .ic.photo img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.winc .wb { padding: 12px 14px 15px; display: grid; gap: 3px; }
+.winc h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.winc p { font-size: 13.5px; color: var(--muted); }
+.g1 { --g: linear-gradient(150deg, #8b5cff, #25096b); }
+.g2 { --g: linear-gradient(150deg, #22a45d, #064e2b); }
+.g3 { --g: linear-gradient(150deg, #3aa7e8, #0b3a63); }
+.g4 { --g: linear-gradient(150deg, #e8498f, #5b0f3a); }
+.g5 { --g: linear-gradient(150deg, #f2a93b, #7a3d00); }
+
+/* Off the clock */
+.clock { width: min(46vw, 180px); padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.clock .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--g); color: #fff; }
+.clock b { font-size: 16px; font-weight: 700; }
+.clock small { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+
+/* Settings-style list, as on the app's profile page */
+.cols { display: grid; gap: 22px; }
+.grp h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.list { border-radius: 16px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.li { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; }
+.li + .li { border-top: 1px solid var(--line); }
+.li svg { color: #cfcbd9; width: 22px; height: 22px; }
+.li b { display: block; font-size: 16px; font-weight: 700; }
+.li small { display: block; color: var(--muted); font-size: 14px; }
+.li .v { font-size: 15px; font-weight: 700; color: #e6e3ee; text-align: right; }
+.li .v small { font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+.chips + .chips { border-top: 1px solid var(--line); }
+.chips .lab { width: 100%; font-size: 14px; color: var(--muted); font-weight: 600; }
+.chip { padding: 7px 14px; border-radius: 999px; background: var(--card2); border: 1px solid #3a3842; font-size: 14.5px; font-weight: 600; }
+
+.contact { position: relative; margin-top: 44px; border-radius: 22px; padding: 28px 22px; background: linear-gradient(120deg, #7b4dff, #4519c4 55%, #220a69); display: grid; gap: 12px; overflow: hidden; }
+.contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.16) 1.4px, transparent 1.6px) 0 0 / 16px 16px; -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000); mask-image: linear-gradient(90deg, transparent 30%, #000); pointer-events: none; }
+.contact > * { position: relative; }
+.contact h2 { font-size: clamp(48px, 11vw, 88px); }
+.contact p { max-width: 44ch; font-size: 16.5px; color: #eee9fb; }
+.contact .hand { color: #fff; font-size: 26px; transform: rotate(-3deg); justify-self: start; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact .btn-white { margin-top: 0; }
+.btn-line { display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #fff; text-decoration: none; }
+.addr { font-size: 14px; opacity: .88; overflow-wrap: anywhere; }
+
+.foot { margin-top: 48px; padding: 0 0 28px; }
+.foot .mark { font-size: clamp(54px, 15vw, 128px); color: #3a3743; }
+.foot .ver { color: var(--dim); font-size: 15px; margin-top: 8px; }
+.foot .ver span { color: var(--muted); }
+
+/* Profile sheet, like the app's profile page */
+.sheet { position: fixed; inset: 0; z-index: 90; display: none; }
+.sheet.open { display: block; }
+.sheet .scrim { position: absolute; inset: 0; background: rgba(5,4,9,.7); backdrop-filter: blur(3px); }
+.sheet .panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; background: #111015; border-radius: 24px 24px 0 0; border-top: 1px solid var(--line); padding: 0 16px 28px; animation: up .28s ease-out; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet .grab { width: 44px; height: 5px; border-radius: 9px; background: #3a3842; margin: 10px auto 0; }
+.sheet .ph { position: relative; margin: 12px -16px 0; padding: 26px 16px 22px; text-align: center; background: linear-gradient(180deg, #2c1670, #111015); border-radius: 22px 22px 22px 22px; }
+.sheet .x { position: absolute; right: 14px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); cursor: pointer; display: grid; place-items: center; }
+.sheet .x svg { width: 20px; height: 20px; }
+.sheet .bubble { display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 10px; background: #2a2833; margin-bottom: 10px; position: relative; }
+.sheet .bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #2a2833; }
+.sheet .bigav { width: 116px; height: 136px; margin: 0 auto; border-radius: 58px; background: var(--img, none) center/cover, linear-gradient(150deg, #9a74ff, #4a1fc4); border: 3px solid rgba(255,255,255,.75); display: grid; place-items: center; font-family: var(--display); font-stretch: 75%; font-weight: 900; font-size: 52px; }
+.sheet .ph h2 { font-size: 26px; font-weight: 700; margin-top: 12px; }
+.sheet .ph p { color: #cfc8e2; font-size: 15px; }
+.sheet .ph .hand { font-size: 24px; margin-top: 6px; }
+.sheet .grp { margin-top: 20px; }
+.sheet .grp h3 { font-size: 17px; }
+.sheet a.li { text-decoration: none; grid-template-columns: 26px minmax(0,1fr) 18px; }
+.sheet a.li:hover { background: #1f1e25; }
+.sheet a.li > svg:last-child { width: 18px; height: 18px; color: var(--muted); }
+.sheet .li b { font-size: 15.5px; }
+@media (min-width: 760px) {
+  .sheet .panel { left: auto; top: 0; width: 420px; max-height: none; border-radius: 24px 0 0 24px; border-top: 0; border-left: 1px solid var(--line); animation-name: side; }
+  .sheet .grab { display: none; }
+  @keyframes side { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .sheet .panel { animation: none; } }
+.viewer { position: fixed; inset: 0; z-index: 100; background: rgba(6,5,9,.96); display: none; grid-template-rows: auto 1fr auto; padding: 14px; gap: 10px; }
+.viewer.open { display: grid; }
+.vtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.stage { display: grid; place-items: center; min-height: 0; }
+.stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; }
+.vbot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cap { flex: 1; text-align: center; font-size: 14.5px; }
+.vbtn { min-height: 44px; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card2); cursor: pointer; }
+.vbtn:hover { border-color: #fff; }
+
+@media (min-width: 760px) {
+  .wrap { padding: 0 28px; }
+  .row, .pills { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+  .top-nav { display: flex; }
+  .tiles { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .hero { padding-top: 40px; }
+  .pills-big span { border-width: 4px; }
+  .nums { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .head h2 { font-size: 28px; }
+  .cols { grid-template-columns: 1.3fr 1fr; align-items: start; }
+  .note { grid-template-columns: minmax(0,1fr) auto; align-items: end; column-gap: 30px; padding: 26px 28px; }
+  .note .sign { grid-row: span 3; font-size: 44px; }
+  .clock { width: 200px; }
+}
+@media (max-width: 759px) { .status .t { display: none; } .head .hand { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile:hover, .poster .img:hover img { transform: none; } .top { transition: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-roles" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0V4zM8 6H4v1a3 3 0 0 0 3 3M16 6h4v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/></symbol>
+    <symbol id="i-edu" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5 2.6 7.4 8 8-5.4.6-7.4 3-8 8-.6-5-2.6-7.4-8-8 5.4-.6 7.4-3 8-8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10l4-3zM12 3v4M21 10l-5 0M3 10h5M7 20l2.5-5.5M17 20l-2.5-5.5"/></symbol>
+    <symbol id="i-bat" viewBox="0 0 24 24"><path d="M14 4l6 6-9 9-3-3 6-6-3-3 3-3zM8 16l-4 4"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5L10 9.5z"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2-2 2.5-2.5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="topbar">
+    <div class="wrap">
+      <a class="loc" href="#top">
+        <svg class="i pin"><use href="#i-pin"/></svg>
+        <span><b>Faiz Qureshi <svg class="i"><use href="#i-down"/></svg></b><small>Mumbai, Maharashtra</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#work">Work</a><a href="#roles">Roles</a><a href="#certs">Certificates</a><a href="#wins">Wins</a><a href="#edu">Education</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="top-right">
+        <span class="status"><i class="dot"></i><span class="t">Open to roles</span></span>
+        <button class="avatar" id="openProfile" type="button" style="--img:url(img/faiz-avatar.jpg)" aria-haspopup="dialog" aria-controls="profile" aria-label="Open Faiz's profile">FQ</button>
+      </div>
+    </div>
+  </header>
+
+<div class="band">
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div class="hand hi">hi, I'm Faiz</div>
+      <div class="pills-big disp" aria-hidden="true">
+        <svg class="i spark"><use href="#i-spark"/></svg>
+        <span>ESG</span><span>to</span><span>sports</span>
+      </div>
+      <h1 class="disp big"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ESG to sports </span>marketing</h1>
+      <p class="lede">I spent about two and a half years in ESG research before switching to marketing. Now I'm doing my MMS at Sydenham, and I've worked on sports ticketing at District.</p>
+      <a class="btn-white" href="#spotlight">See my work <svg class="i"><use href="#i-right"/></svg></a>
+    </div>
+
+    <nav class="tiles" aria-label="Browse">
+      <a class="tile" href="#work" style="--g:linear-gradient(145deg,#9a74ff,#4a1fc4)"><span class="ic photo"><img src="img/win-laptop.jpg" alt="" style="object-position:50% 38%"></span><b>Work</b><small>Decks and campaigns</small></a>
+      <a class="tile" href="#roles" style="--g:linear-gradient(145deg,#ff6fae,#b3125f)"><span class="ic photo"><img src="img/win-team.jpg" alt=""></span><b>Roles</b><small>Where I've worked</small></a>
+      <a class="tile" href="#certs" style="--g:linear-gradient(145deg,#ffb15c,#c25600)"><span class="ic photo"><img src="img/win-medal.jpg" alt="" style="object-position:50% 70%"></span><b>Certificates</b><small>Yale, ADBI, UNDP</small></a>
+      <a class="tile" href="#wins" style="--g:linear-gradient(145deg,#4fd88a,#0f7a3e)"><span class="ic photo"><img src="img/win-trophy.jpg" alt="" style="object-position:50% 58%"></span><b>Wins</b><small>Case comps and futsal</small></a>
+      <a class="tile" href="#edu" style="--g:linear-gradient(145deg,#56c8ff,#0b5c9a)"><span class="ic photo"><img src="img/win-math.jpg" alt=""></span><b>Education</b><small>MMS, B.F.M.</small></a>
+      <a class="tile" href="#contact" style="--g:linear-gradient(145deg,#c9b4ff,#6a43e0)"><span class="ic photo"><img src="img/win-hello.jpg" alt=""></span><b>Say hello</b><small>Email or LinkedIn</small></a>
+    </nav>
+  </main>
+</div>
+
+<div class="wrap">
+
+  <section id="spotlight">
+    <div class="head"><div><h2>In the spotlight</h2><p>The work I'd show you first</p></div><span class="hand">start with the District deck</span></div>
+    <div class="row">
+      <button class="spot" type="button" data-gallery="district" data-index="0" aria-label="Open District Health and Fitness slides">
+        <img src="img/district-01.jpg" alt="">
+        <span class="txt"><span class="tag">Go-to-market</span><h3>District Health and Fitness</h3><p>District owns 7pm. 7am is still open.</p><span class="go">View 10 slides</span></span>
+      </button>
+      <button class="spot" type="button" data-gallery="nykaa" data-index="0" aria-label="Open Nykaa strategy slides">
+        <img src="img/nykaa-3.jpg" alt="">
+        <span class="txt"><span class="tag">Community and retail</span><h3>Nykaa, community as a growth engine</h3><p>Six event formats, one QR loop tying events to the app.</p><span class="go">View 6 slides</span></span>
+      </button>
+      <div class="spot win">
+        <span class="bigno disp">1st</span>
+        <svg class="i trophy"><use href="#i-trophy"/></svg>
+        <span class="txt"><span class="tag">Case competition</span><h3>Won the XLRI Fulcrum Case Competition</h3><p>First place, 2025.</p></span>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="tape" aria-hidden="true"></span>
+      <h3>A quick note before you scroll</h3>
+      <p>I started out reading company filings. At Morningstar I wrote 500+ ESG research reports, and at SG Analytics I built a Python integration that cut pre-research time by about 40%. Then I moved into marketing, and this year I've worked on strategy at Aptia and on sports ticketing campaigns at District.</p>
+      <p>This page is the short version. If anything here is useful to you, I'd love to hear from you.</p>
+      <div class="hand sign">Faiz</div>
+    </div>
+
+    <div class="offer">
+      <div><b>Right now: MMS Marketing at SIMSREE</b><small>Sydenham Institute of Management Studies, batch of 2027</small></div>
+      <span class="pct" aria-hidden="true"><svg class="i"><use href="#i-edu"/></svg></span>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="head"><div><h2>By the numbers</h2><p>From research desks and campaign rooms</p></div><span class="hand">three of these are from my ESG years</span></div>
+    <div class="nums">
+      <div class="num"><b>500+</b><small>ESG research reports in 20 months</small></div>
+      <div class="num"><b>~40%</b><small>Faster pre-research with a Python integration</small></div>
+      <div class="num"><b>Rank 1</b><small>B.F.M. batch, 9.95 GPA</small></div>
+      <div class="num"><b>60+</b><small>ESG metrics per company assessment</small></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="head"><div><h2>Work <svg class="i"><use href="#i-right"/></svg></h2><p>Decks, campaigns and research</p></div></div>
+    <div class="pills" data-filter="#row-work">
+      <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="strategy">Strategy</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="campaign">Campaigns</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="research">Research</button>
+    </div>
+    <div class="row" id="row-work">
+      <article class="poster wide" data-cat="strategy campaign">
+        <button class="img" type="button" data-gallery="district" data-index="0" aria-label="Open District Health and Fitness"><img src="img/district-01.jpg" alt="District Health and Fitness title slide" loading="lazy"><span class="badge p">10 slides</span></button>
+        <div class="b"><h3>District Health and Fitness</h3><p>A fitness vertical built on runs, office circuits and day passes</p></div>
+      </article>
+      <article class="poster wide" data-cat="strategy campaign">
+        <button class="img" type="button" data-gallery="nykaa" data-index="0" aria-label="Open Nykaa strategy"><img src="img/nykaa-3.jpg" alt="Nykaa community event concepts" loading="lazy"><span class="badge">6 slides</span></button>
+        <div class="b"><h3>Nykaa community strategy</h3><p>White space, six formats and a roadmap with KPIs</p></div>
+      </article>
+      <article class="poster" data-cat="research">
+        <button class="img contain" type="button" data-gallery="crypto" data-index="0" aria-label="Open research cover"><img src="img/crypto-01.jpg" alt="Cryptocurrency: Tweets and Beyond cover" loading="lazy"><span class="badge k">~60 pages</span></button>
+        <div class="b"><h3>Cryptocurrency: Tweets and Beyond</h3><p>Independent academic research project</p></div>
+      </article>
+    </div>
+    <button class="explore" type="button" data-expand="#row-work" data-label="work">Explore all work <svg class="i"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section id="roles">
+    <div class="head"><div><h2>Roles <svg class="i"><use href="#i-right"/></svg></h2><p>Where I've worked, newest first</p></div></div>
+    <div class="pills" data-filter="#row-roles">
+      <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="marketing">Marketing</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="strategy">Strategy</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="esg">ESG and research</button>
+    </div>
+    <div class="row" id="row-roles">
+      <article class="role r1" data-cat="marketing" style="--img:url(img/cover-district.jpg)">
+        <div class="cover"><b class="disp">District</b><span class="badge">Oct to Nov 2026</span></div>
+        <div class="rb">
+          <h3>Sports Marketing Intern</h3><div class="meta">Campaign execution, vendors, ticket sales</div>
+          <ul>
+            <li>Supported end-to-end campaign execution across social, design, CRM and client management, overseeing sell-through, visitor profiling and reporting to drive ticket sales.</li>
+            <li>Led vendor coordination for online activations (digital ads, meme and Reddit seeding), including price negotiation and scope-of-work finalisation.</li>
+          </ul>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </article>
+      <article class="role r2" data-cat="strategy" style="--img:url(img/cover-aptia.jpg)">
+        <div class="cover"><b class="disp">Aptia Group</b><span class="badge">Feb to Oct 2026</span></div>
+        <div class="rb">
+          <h3>Strategy and Innovation Intern</h3><div class="meta">Process redesign, validation, UX</div>
+          <ul>
+            <li><b>System validation.</b> Led 3 regression test cycles, flagged error-prone areas in system logic and deployed optimised builds that cut operational errors.</li>
+            <li><b>Process innovation.</b> Redesigned the Bereavement claims process, restructuring page-level workflow logic to remove duplicate and unprocessed requests.</li>
+            <li><b>UX and service delivery.</b> Gated the Continue action behind successful field checks, removing a root cause of user errors in a live process.</li>
+          </ul>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </article>
+      <article class="role r3" data-cat="esg" style="--img:url(img/cover-sga.jpg)">
+        <div class="cover"><b class="disp">SG Analytics</b><span class="badge">Apr 2024 to Jan 2025</span></div>
+        <div class="rb">
+          <h3>Senior Analyst, ESG Services</h3><div class="meta">ESG assessments, SOPs, Python automation</div>
+          <ul>
+            <li>Worked on an ESG analytics initiative with a Copenhagen-based fintech startup, improving LLM reliability by reducing AI hallucinations.</li>
+            <li>Ran ESG assessments across industries using 60+ qualitative and quantitative metrics, and screened companies negatively across indices.</li>
+            <li>Wrote an integrated SOP and structured research pipeline for faster, more consistent research.</li>
+            <li>Implemented a Python-based integration for pre-research, cutting turnaround by about 40%.</li>
+          </ul>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </article>
+      <article class="role r4" data-cat="esg" style="--img:url(img/cover-morningstar.jpg)">
+        <div class="cover"><b class="disp">Morningstar</b><span class="badge">Feb 2022 to Oct 2023</span></div>
+        <div class="rb">
+          <h3>Research Associate 1, Morningstar India</h3><div class="meta">EU Taxonomy, 500+ reports, 6 sectors</div>
+          <ul>
+            <li>Reviewed corporate filings across 6 sectors for EU Taxonomy eligibility and climate change mitigation and adaptation alignment, to determine green revenues.</li>
+            <li>Produced 500+ ESG research reports in 20 months, mapping company activities to the EU Taxonomy's environmental objectives.</li>
+            <li>Worked with cross-functional teams on better data collection frameworks and process improvements.</li>
+          </ul>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <button class="explore" type="button" data-expand="#row-roles" data-label="roles">Explore all roles <svg class="i"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section id="certs">
+    <div class="head"><div><h2>Certificates <svg class="i"><use href="#i-right"/></svg></h2><p>Tap a card to open it</p></div></div>
+    <div class="pills" data-filter="#row-certs">
+      <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="finance">Finance</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="climate">Climate</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="data">Data</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="academic">Academic</button>
+    </div>
+    <div class="row" id="row-certs">
+      <article class="poster cert" data-cat="finance"><button class="img" type="button" data-gallery="certs" data-index="0" aria-label="Open Yale certificate"><img src="img/yale-1.jpg" alt="Financial Markets certificate, Yale" loading="lazy"><span class="badge">With honors</span></button><div class="b"><h3>Financial Markets</h3><p>Yale University · Coursera · Sep 2024</p></div></article>
+      <article class="poster cert" data-cat="climate finance"><button class="img" type="button" data-gallery="certs" data-index="1" aria-label="Open ADB certificate"><img src="img/adb-1.jpg" alt="Climate Change and Sovereign Risk certificate" loading="lazy"></button><div class="b"><h3>Climate Change and Sovereign Risk</h3><p>ADB Institute · Aug 2024</p></div></article>
+      <article class="poster cert" data-cat="climate finance"><button class="img" type="button" data-gallery="certs" data-index="2" aria-label="Open UNDP certificate"><img src="img/undp-1.jpg" alt="Green Bonds certificate, UNDP" loading="lazy"></button><div class="b"><h3>Green Bonds</h3><p>UNDP Finance Sector Hub · Aug 2024</p></div></article>
+      <article class="poster cert" data-cat="data"><button class="img" type="button" data-gallery="certs" data-index="3" aria-label="Open Power BI certificate"><img src="img/powerbi-1.jpg" alt="Power BI Essential Training certificate" loading="lazy"></button><div class="b"><h3>Power BI Essential Training</h3><p>LinkedIn Learning · Sep 2025</p></div></article>
+      <article class="poster cert" data-cat="academic"><button class="img" type="button" data-gallery="certs" data-index="4" aria-label="Open P. V. Subramanian Award"><img src="img/pvaward-1.jpg" alt="P. V. Subramanian Award certificate" loading="lazy"><span class="badge p">Award</span></button><div class="b"><h3>P. V. Subramanian Award</h3><p>Highest score across all self-financing programmes, 2020 to 21</p></div></article>
+      <article class="poster cert" data-cat="data academic"><div class="img" style="cursor:default;display:grid;place-items:center;background:linear-gradient(150deg,#222029,#0d0c11)"><span class="disp" style="font-size:40px;text-align:center;padding:16px;color:#fff">Lean Six Sigma<br>Green Belt</span></div><div class="b"><h3>Lean Six Sigma Green Belt</h3><p>KPMG India</p></div></article>
+    </div>
+    <button class="explore" type="button" data-expand="#row-certs" data-label="certificates">Explore all certificates <svg class="i"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section id="wins">
+    <div class="head"><div><h2>Wins <svg class="i"><use href="#i-right"/></svg></h2><p>Competitions, sport and academics</p></div><span class="hand">I play the sport too, not just sell tickets for it</span></div>
+    <div class="pills" data-filter="#row-wins">
+      <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="case">Case comps</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="sport">Sport</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="academic">Academic</button>
+      <button class="pill" type="button" aria-pressed="false" data-f="service">Service and stage</button>
+    </div>
+    <div class="row" id="row-wins">
+      <article class="winc g1" data-cat="case"><div class="art"><b class="disp">1st</b></div><div class="wb"><h3>XLRI Fulcrum Case Competition</h3><p>First place, 2025</p></div></article>
+      <article class="winc g2" data-cat="sport"><button class="art" type="button" data-gallery="certs" data-index="5" aria-label="Open Futsal 2025 certificate"><img src="img/futsal.jpg" alt="Futsal 2025 certificate" loading="lazy"></button><div class="wb"><h3>Futsal 2025 winner</h3><p>SIMSREE football tournament</p></div></article>
+      <article class="winc g3" data-cat="sport"><div class="art"><b class="disp sm">Runner<br>up</b></div><div class="wb"><h3>Futsal 2026</h3><p>Second place</p></div></article>
+      <article class="winc g5" data-cat="academic"><div class="art"><b class="disp">#1</b></div><div class="wb"><h3>Rank 1, B.F.M. 2021</h3><p>9.95 GPA and the P. V. Subramanian Award</p></div></article>
+      <article class="winc g4" data-cat="service"><div class="art"><b class="disp sm">Club<br>senior</b></div><div class="wb"><h3>Research and Consulting Club</h3><p>Senior Member, SIMSREE</p></div></article>
+      <article class="winc g1" data-cat="service"><div class="art"><b class="disp sm">2x<br>service</b></div><div class="wb"><h3>HelpAge India</h3><p>Two certificates for raising funds for the elderly. Also performed drama and dance at the International Children's Festival of Performing Arts.</p></div></article>
+    </div>
+    <button class="explore" type="button" data-expand="#row-wins" data-label="wins">Explore all wins <svg class="i"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section id="offclock">
+    <div class="head"><div><h2>Off the clock</h2><p>The bits that don't fit on a CV</p></div></div>
+    <div class="row">
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg,#4fd88a,#0f7a3e)"><svg class="i"><use href="#i-ball"/></svg></span><b>Futsal</b><small>Won in 2025, runners-up in 2026</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg,#56c8ff,#0b5c9a)"><svg class="i"><use href="#i-bat"/></svg></span><b>Cricket</b><small>A sport I really enjoy</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg,#ff6fae,#b3125f)"><svg class="i"><use href="#i-play"/></svg></span><b>Anime</b><small>A big favourite of mine</small></div>
+      <div class="clock"><span class="ic" style="--g:linear-gradient(145deg,#ffb15c,#c25600)"><svg class="i"><use href="#i-cube"/></svg></span><b>Rubik's cube</b><small>Still learning to solve it</small></div>
+    </div>
+  </section>
+
+  <section id="edu">
+    <div class="head"><div><h2>Education and toolkit</h2><p>What I studied and what I use</p></div></div>
+    <div class="cols">
+      <div class="grp">
+        <h3>Education</h3>
+        <div class="list">
+          <div class="li"><svg class="i"><use href="#i-edu"/></svg><span><b>MMS, Marketing</b><small>Sydenham Institute of Management Studies, HBSU · 2027</small></span><span class="v">82.62%</span></div>
+          <div class="li"><svg class="i"><use href="#i-book"/></svg><span><b>B.F.M.</b><small>Vivek College of Commerce, Mumbai University · 2021</small></span><span class="v">85.63%</span></div>
+          <div class="li"><svg class="i"><use href="#i-book"/></svg><span><b>12th Std.</b><small>Nirmala College of Science, Maharashtra Board · 2018</small></span><span class="v">77.23%</span></div>
+          <div class="li"><svg class="i"><use href="#i-book"/></svg><span><b>10th Std.</b><small>Ryan International School, I.C.S.E. · 2016</small></span><span class="v">90.00%</span></div>
+        </div>
+      </div>
+      <div class="grp">
+        <h3>Toolkit</h3>
+        <div class="list">
+          <div class="chips"><span class="lab">Tools</span><span class="chip">Power BI</span><span class="chip">MS Excel</span><span class="chip">MS PowerPoint</span><span class="chip">MS Word</span></div>
+          <div class="chips"><span class="lab">Strengths</span><span class="chip">Analytical thinking</span><span class="chip">Resilience</span><span class="chip">Collaboration</span></div>
+          <div class="chips"><span class="lab">Languages</span><span class="chip">English</span><span class="chip">Hindi</span><span class="chip">Marathi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2 class="disp">Say hello</h2>
+    <p>I'm open to marketing, strategy and research roles. If you'd like to talk, write to me and I'll get back to you.</p>
+    <span class="hand">email is the fastest way to reach me</span>
+    <div class="acts">
+      <a class="btn-white" href="mailto:faizqureshi635@gmail.com">Email me</a>
+      <a class="btn-line" href="https://www.linkedin.com/in/faizahmed-qureshi" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="addr">faizqureshi635@gmail.com · linkedin.com/in/faizahmed-qureshi</div>
+  </div>
+
+  <footer class="foot">
+    <div class="disp mark">Faiz Qureshi</div>
+    <div class="ver">v2.0 <span>· made in Mumbai, updated Dec 2026</span></div>
+  </footer>
+</div>
+
+<div class="sheet" id="profile" role="dialog" aria-modal="true" aria-labelledby="pname" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="ph">
+      <button class="x" type="button" data-close aria-label="Close profile"><svg class="i"><use href="#i-x"/></svg></button>
+      <div class="bubble">Mood today? Open to roles</div>
+      <div class="bigav" style="--img:url(img/faiz-portrait.jpg)" aria-hidden="true">FQ</div>
+      <h2 id="pname">Faiz Qureshi</h2>
+      <p>MMS Marketing, SIMSREE · Mumbai</p>
+      <div class="hand">thanks for stopping by</div>
+    </div>
+    <div class="grp">
+      <h3>Get in touch</h3>
+      <div class="list">
+        <a class="li" href="mailto:faizqureshi635@gmail.com"><svg class="i"><use href="#i-mail"/></svg><span><b>Email me</b><small>faizqureshi635@gmail.com</small></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="https://www.linkedin.com/in/faizahmed-qureshi" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg><span><b>LinkedIn</b><small>linkedin.com/in/faizahmed-qureshi</small></span><svg class="i"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>My work</h3>
+      <div class="list">
+        <a class="li" href="#spotlight" data-close><svg class="i"><use href="#i-spark"/></svg><span><b>In the spotlight</b></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="#work" data-close><svg class="i"><use href="#i-work"/></svg><span><b>Decks and campaigns</b></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="#roles" data-close><svg class="i"><use href="#i-roles"/></svg><span><b>Roles</b></span><svg class="i"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>About me</h3>
+      <div class="list">
+        <a class="li" href="#certs" data-close><svg class="i"><use href="#i-cert"/></svg><span><b>Certificates</b></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="#wins" data-close><svg class="i"><use href="#i-trophy"/></svg><span><b>Wins</b></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="#offclock" data-close><svg class="i"><use href="#i-ball"/></svg><span><b>Off the clock</b></span><svg class="i"><use href="#i-right"/></svg></a>
+        <a class="li" href="#edu" data-close><svg class="i"><use href="#i-edu"/></svg><span><b>Education and toolkit</b></span><svg class="i"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Viewer" hidden>
+  <div class="vtop"><span id="vcount"></span><button class="vbtn" id="vclose" type="button">Close</button></div>
+  <div class="stage"><img id="vimg" alt=""></div>
+  <div class="vbot">
+    <button class="vbtn" id="vprev" type="button">Prev</button>
+    <div class="cap" id="vcap"></div>
+    <button class="vbtn" id="vnext" type="button">Next</button>
+  </div>
+</div>
+
+<script>
+{
+  const G = {
+    district: { title: "District Health and Fitness", items: [
+      ["img/district-01.jpg", "Title: District Health and Fitness, a new vertical for Mumbai"],
+      ["img/district-02.jpg", "The insight: nobody is just here to run"],
+      ["img/district-03.jpg", "District owns 7pm. 7am is still open"],
+      ["img/district-04.jpg", "The big idea: three engines, one system"],
+      ["img/district-05.jpg", "Pillar 01: District Run, a free weekly run and a paid monthly flagship"],
+      ["img/district-06.jpg", "The finish line moment: passport, beading, wristband, run wall, mirror"],
+      ["img/district-07.jpg", "Pillar 02: Parking Mana Haiii, an inter-office basement circuit"],
+      ["img/district-08.jpg", "Pillar 03: simulations and gym-hopping day passes"],
+      ["img/district-09.jpg", "Why it compounds: cross-sell across dining, events, play, stores and Blinkit"],
+      ["img/district-10.jpg", "Close: conversations in motion"]
+    ]},
+    nykaa: { title: "Nykaa community strategy", items: [
+      ["img/nykaa-1.jpg", "Executive summary: industry, drivers and the big idea"],
+      ["img/nykaa-2.jpg", "Nykaa white space and the roadmap with KPIs"],
+      ["img/nykaa-3.jpg", "Community events: GirlGang Make-up Sesh, DressUpDarling, Deepika Pilates"],
+      ["img/nykaa-4.jpg", "Festival Smart Mirror Booth, Nykaa Insighter and the QR discount programme"],
+      ["img/nykaa-5.jpg", "Execution plan: event calendar, recurring engagements and event flow"],
+      ["img/nykaa-6.jpg", "Impact: revenue, retention, cost efficiency, loyalty, engagement and data"]
+    ]},
+    crypto: { title: "Cryptocurrency: Tweets and Beyond", items: [
+      ["img/crypto-01.jpg", "Cover of the research project Cryptocurrency: Tweets and Beyond"]
+    ]},
+    certs: { title: "Certificates", items: [
+      ["img/yale-1.jpg", "Financial Markets, Yale University via Coursera, with honors, Sep 2024"],
+      ["img/adb-1.jpg", "Climate Change and Sovereign Risk, ADB Institute, Aug 2024"],
+      ["img/undp-1.jpg", "Green Bonds, UNDP Finance Sector Hub, Aug 2024"],
+      ["img/powerbi-1.jpg", "Power BI Essential Training, LinkedIn Learning, Sep 2025"],
+      ["img/pvaward-1.jpg", "P. V. Subramanian Award, Vivek College of Commerce, Jan 2022"],
+      ["img/futsal.jpg", "Futsal 2025 certificate of achievement, SIMSREE"]
+    ]}
+  };
+  const viewer = document.getElementById("viewer"), vimg = document.getElementById("vimg"),
+        vcap = document.getElementById("vcap"), vcount = document.getElementById("vcount");
+  let cur = null, idx = 0, lastFocus = null;
+  const show = () => {
+    const g = G[cur], it = g.items[idx];
+    vimg.src = it[0]; vimg.alt = it[1]; vcap.textContent = it[1];
+    vcount.textContent = g.title + "  ·  " + (idx + 1) + " / " + g.items.length;
+    const v = g.items.length > 1 ? "visible" : "hidden";
+    document.getElementById("vprev").style.visibility = v;
+    document.getElementById("vnext").style.visibility = v;
+  };
+  const openV = (name, i) => {
+    cur = name; idx = i || 0; lastFocus = document.activeElement;
+    viewer.hidden = false; viewer.classList.add("open"); document.body.style.overflow = "hidden";
+    show(); document.getElementById("vclose").focus();
+  };
+  const closeV = () => {
+    viewer.classList.remove("open"); viewer.hidden = true; document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  const step = d => { const n = G[cur].items.length; idx = (idx + d + n) % n; show(); };
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-gallery]");
+    if (t) { openV(t.getAttribute("data-gallery"), parseInt(t.getAttribute("data-index"), 10)); return; }
+    const p = e.target.closest(".pill");
+    if (p) {
+      const bar = p.parentNode, row = document.querySelector(bar.getAttribute("data-filter")), f = p.getAttribute("data-f");
+      bar.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", b === p ? "true" : "false"));
+      row.querySelectorAll(":scope > [data-cat]").forEach(c => {
+        c.classList.toggle("hide", !(f === "all" || c.getAttribute("data-cat").split(" ").includes(f)));
+      });
+      row.scrollLeft = 0;
+      return;
+    }
+    const m = e.target.closest(".more");
+    if (m) {
+      const card = m.closest(".role"), isOpen = card.classList.toggle("open");
+      m.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      m.querySelector("span").textContent = isOpen ? "Hide details" : "View details";
+      return;
+    }
+    const x = e.target.closest("[data-expand]");
+    if (x) {
+      const r = document.querySelector(x.getAttribute("data-expand")), on = r.classList.toggle("expanded");
+      x.firstChild.textContent = on ? "Show less " : "Explore all " + x.getAttribute("data-label") + " ";
+    }
+  });
+  document.getElementById("vclose").addEventListener("click", closeV);
+  document.getElementById("vprev").addEventListener("click", () => step(-1));
+  document.getElementById("vnext").addEventListener("click", () => step(1));
+  viewer.addEventListener("click", e => { if (e.target === viewer || e.target.classList.contains("stage")) closeV(); });
+  document.addEventListener("keydown", e => {
+    if (!viewer.classList.contains("open")) return;
+    if (e.key === "Escape") closeV(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+  });
+  const sheet = document.getElementById("profile"), opener = document.getElementById("openProfile");
+  const openP = () => {
+    sheet.hidden = false; sheet.classList.add("open"); document.body.style.overflow = "hidden";
+    sheet.querySelector(".x").focus();
+  };
+  const closeP = () => {
+    sheet.classList.remove("open"); sheet.hidden = true; document.body.style.overflow = ""; opener.focus({ preventScroll: true });
+  };
+  opener.addEventListener("click", openP);
+  sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeP(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) closeP(); });
+  const bar = document.getElementById("topbar");
+  const onScroll = () => bar.classList.toggle("solid", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+</script>
+</body>
+</html>
