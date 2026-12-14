@@ -93,9 +93,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 
 .hero { position: relative; text-align: center; padding: 26px 0 4px; display: grid; justify-items: center; }
 .hero .hi { font-size: 30px; transform: rotate(-4deg); margin-bottom: 8px; }
-.pills-big { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; position: relative; }
-.pills-big span { font-size: clamp(34px, 8.6vw, 64px); padding: .1em .32em .04em; border: 3px solid #a37bff; border-radius: 999px; box-shadow: 0 0 22px rgba(163,123,255,.35), inset 0 0 12px rgba(163,123,255,.2); }
-.pills-big .spark { position: absolute; left: -26px; top: -18px; width: 30px; height: 30px; color: #ffffff; }
+.hero .from { font-size: clamp(30px, 8.5vw, 64px); line-height: 1; color: #c4aaff; letter-spacing: .01em; }
 .hero .big { font-size: clamp(56px, 15vw, 120px); text-wrap: balance; margin-top: 4px; text-shadow: 0 6px 30px rgba(32,10,84,.5); }
 .hero p.lede { max-width: 46ch; margin: 16px auto 0; font-size: 16.5px; color: #e4def3; font-weight: 500; }
 .btn-white { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: #ffffff; color: #121018; text-decoration: none; border: 0; cursor: pointer; }
@@ -297,8 +295,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   .top-nav { display: flex; }
   .tiles { grid-template-columns: repeat(6, minmax(0,1fr)); }
   .hero { padding-top: 40px; }
-  .pills-big span { border-width: 4px; }
-  .nums { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .nums { grid-template-columns: repeat(4, minmax(0,1fr)); }
   .head h2 { font-size: 28px; }
   .cols { grid-template-columns: 1.3fr 1fr; align-items: start; }
   .note { grid-template-columns: minmax(0,1fr) auto; align-items: end; column-gap: 30px; padding: 26px 28px; }
@@ -356,11 +353,8 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   <main id="top" class="wrap">
     <div class="hero">
       <div class="hand hi">hi, I'm Faiz</div>
-      <div class="pills-big disp" aria-hidden="true">
-        <svg class="i spark"><use href="#i-spark"/></svg>
-        <span>From</span><span>Finance Bro</span><span>to</span>
-      </div>
-      <h1 class="disp big"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From Finance Bro to </span>Marketing Girlie <span aria-hidden="true">💅</span></h1>
+      <div class="from disp" aria-hidden="true">From Finance Bro</div>
+      <h1 class="disp big"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From Finance Bro </span>to Marketing Girlie <span aria-hidden="true">💅</span></h1>
       <p class="lede">Spent 2.5 years decoding businesses through ESG research, before switching sides to decode consumers, brands and culture. Currently pursuing my MMS at Sydenham, with a stint in sports ticketing and entertainment at District.</p>
       <a class="btn-white" href="#spotlight">Explore now <svg class="i"><use href="#i-right"/></svg></a>
     </div>
