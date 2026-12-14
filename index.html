@@ -91,7 +91,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 .top-nav a { font-size: 14px; font-weight: 600; text-decoration: none; color: #d0c8e2; padding: 8px 12px; border-radius: 999px; }
 .top-nav a:hover { color: #ffffff; background: rgba(255,255,255,.08); }
 
-.hero { position: relative; text-align: center; padding: 26px 0 4px; display: grid; justify-items: center; }
+.hero { overflow-x: clip; position: relative; text-align: center; padding: 26px 0 4px; display: grid; justify-items: center; }
 .hero .hi { font-size: 30px; transform: rotate(-4deg); margin-bottom: 8px; }
 /* Headline: pills pop in one by one, then the big line drops in; the whole group fades out and loops */
 .hl { margin: 0; font-weight: inherit; font-size: inherit; display: grid; justify-items: center; }
@@ -127,20 +127,23 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   30%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
 }
 @keyframes hll1 {
-  0%, 27% { opacity: 0; transform: translateY(46px) scale(.94); }
-  31% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  0%, 27% { opacity: 0; transform: translateX(-70vw); }
+  31% { opacity: 1; transform: translateX(10px); }
   33.5%, 100% { opacity: 1; transform: none; }
 }
 @keyframes hll2 {
-  0%, 33% { opacity: 0; transform: translateY(46px) scale(.94); }
-  37% { opacity: 1; transform: translateY(-6px) scale(1.02); }
-  39.5%, 100% { opacity: 1; transform: none; }
+  0%, 28% { opacity: 0; transform: translateX(70vw); }
+  32% { opacity: 1; transform: translateX(-10px); }
+  34.5%, 100% { opacity: 1; transform: none; }
 }
 @keyframes hlout {
   0%, 86% { opacity: 1; transform: none; }
   94%, 100% { opacity: 0; transform: translateY(-10px); }
 }
-@media (prefers-reduced-motion: reduce) { .hl-anim, .hl-pills .p, .hl-big .l { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hl-anim, .hl-pills .p, .hl-big .l, .hero p.lede, .hero .btn-white { animation: none; } }
+@keyframes lede-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero p.lede, .hero .btn-white { animation: lede-in .9s ease-out 2.9s both; }
+.hero .btn-white { animation-delay: 3.2s; }
 .hero p.lede { max-width: 46ch; margin: 16px auto 0; font-size: 16.5px; color: #e4def3; font-weight: 500; }
 .btn-white { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: #ffffff; color: #121018; text-decoration: none; border: 0; cursor: pointer; }
 .btn-white svg { width: 16px; height: 16px; }
