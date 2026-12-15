@@ -97,7 +97,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 .hl { margin: 0; font-weight: inherit; font-size: inherit; display: grid; justify-items: center; }
 .hl-anim { display: grid; justify-items: center; gap: 10px; animation: hlout 7s ease-in-out infinite; }
 .hl-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.hl-pills .p { font-family: var(--display); font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 7vw, 48px); line-height: 1; padding: .16em .42em .06em; border-radius: 999px; border: 2.5px solid #ba9cff; background-color: rgba(26,10,84,.55); color: #f6f5f9; box-shadow: 0 6px 20px rgba(26,10,84,.5); }
+.hl-pills .p { font-family: var(--display); font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 7vw, 48px); line-height: 1; padding: .16em .42em .06em; border-radius: 999px; border: 2.5px solid #ba9cff; background-color: rgba(32,10,84,.55); color: #f6f5f9; box-shadow: 0 6px 20px rgba(32,10,84,.5); }
 .hl-pills .p1 { animation: hlp1 7s ease-out infinite; }
 .hl-pills .p2 { animation: hlp2 7s ease-out infinite; }
 .hl-pills .p3 { animation: hlp3 7s ease-out infinite; }
@@ -110,21 +110,21 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   5.5% { opacity: 1; transform: translateY(0) scale(1.1); }
   7% { opacity: 1; transform: translateY(0) scale(1); background-color: #ba9cff; color: #140b33; }
   11% { background-color: #ba9cff; color: #140b33; }
-  14%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
+  14%, 100% { opacity: 1; transform: none; background-color: rgba(32,10,84,.55); color: #f6f5f9; }
 }
 @keyframes hlp2 {
   0%, 11% { opacity: 0; transform: translateY(10px) scale(.6); background-color: #ba9cff; color: #140b33; }
   13.5% { opacity: 1; transform: translateY(0) scale(1.1); }
   15% { opacity: 1; transform: translateY(0) scale(1); background-color: #ba9cff; color: #140b33; }
   19% { background-color: #ba9cff; color: #140b33; }
-  22%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
+  22%, 100% { opacity: 1; transform: none; background-color: rgba(32,10,84,.55); color: #f6f5f9; }
 }
 @keyframes hlp3 {
   0%, 19% { opacity: 0; transform: translateY(10px) scale(.6); background-color: #ba9cff; color: #140b33; }
   21.5% { opacity: 1; transform: translateY(0) scale(1.1); }
   23% { opacity: 1; transform: translateY(0) scale(1); background-color: #ba9cff; color: #140b33; }
   27% { background-color: #ba9cff; color: #140b33; }
-  30%, 100% { opacity: 1; transform: none; background-color: rgba(26,10,84,.55); color: #f6f5f9; }
+  30%, 100% { opacity: 1; transform: none; background-color: rgba(32,10,84,.55); color: #f6f5f9; }
 }
 @keyframes hll1 {
   0%, 27% { opacity: 0; transform: translateX(-70vw); }
@@ -354,7 +354,136 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 @media (max-width: 759px) { .head .hand { font-size: 20px; } }
 @media (max-width: 400px) { .loc small { display: none; } .status { padding: 6px 11px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile:hover, .poster .img:hover img { transform: none; } .top::before { transition: none; } }
+
+/* ===== Finesse: micro-interactions (transform and opacity first; all motion off for reduced-motion) ===== */
+.loc { background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.loc b svg { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.loc[aria-expanded="true"] b svg { transform: rotate(180deg); }
+.locwrap { position: relative; }
+.menu { position: absolute; left: -8px; top: calc(100% + 6px); z-index: 60; min-width: 232px; padding: 6px; border-radius: 18px; background: #19171d; box-shadow: 0 18px 40px rgba(32,10,84,.6); display: grid; gap: 2px; }
+.menu[hidden] { display: none; }
+.menu a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; }
+.menu a:hover { background: var(--card2); }
+.menu a svg { width: 18px; height: 18px; color: var(--lav); }
+.menu .sep { height: 1px; margin: 4px 8px; background: #2d2a34; }
+
+.status .swap { display: grid; overflow: hidden; line-height: 1.35; }
+.status .sw { grid-area: 1 / 1; }
+.status .sw.b { transform: translateY(110%); opacity: 0; }
+
+.top-right .avatar:hover { transform: scale(1.07); }
+.pill { display: inline-flex; align-items: center; white-space: nowrap; }
+.pill .ck { width: 0; height: 14px; margin-right: 0; opacity: 0; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.pill .ck path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pill[aria-pressed="true"] .ck { width: 14px; margin-right: 6px; opacity: 1; }
+.pill[aria-pressed="true"] .ck path { stroke-dashoffset: 0; }
+
+.num b { font-variant-numeric: tabular-nums; }
+
+.more svg.plus { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.more[aria-expanded="true"] svg.plus { transform: rotate(45deg); }
+.more:hover svg.plus { transform: scale(1.15); }
+.more[aria-expanded="true"]:hover svg.plus { transform: rotate(45deg) scale(1.15); }
+.role ul { display: grid; }
+.role .det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2,.7,.2,1); }
+.role.open .det { grid-template-rows: 1fr; }
+.role .detin { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .32s; }
+.role.open .detin { visibility: visible; transition-delay: 0s; }
+.role .det li { opacity: 0; transform: translateY(6px); transition: opacity .3s ease-out, transform .3s ease-out; }
+.role.open .det li { opacity: 1; transform: none; }
+.role.open .det li:nth-child(2) { transition-delay: .06s; }
+.role.open .det li:nth-child(3) { transition-delay: .12s; }
+.role.open .det li:nth-child(4) { transition-delay: .18s; }
+
+.spot .go, .more span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .3s cubic-bezier(.2,.7,.2,1); padding-bottom: 2px; }
+.spot:hover .go, .spot:focus-visible .go, .more:hover span, .more:focus-visible span { background-size: 100% 2px; }
+.explore svg, .more > svg:not(.plus) { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.explore:hover svg { transform: translateX(4px); }
+
+.poster .b { position: relative; }
+.poster .b h3 { padding-right: 38px; }
+.like { position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.like:hover { background: rgba(255,255,255,.07); color: #ffffff; }
+.like svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.like[aria-pressed="true"] { color: var(--lav); }
+.like[aria-pressed="true"] svg { fill: currentColor; animation: heart .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes heart { 0% { transform: scale(.6); } 55% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+.copy { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #ffffff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.copy:hover { background: rgba(255,255,255,.22); }
+.copy .icn { position: relative; width: 20px; height: 20px; display: grid; place-items: center; }
+.copy .icn svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+.copy .c2 { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: scale(.4); opacity: 0; }
+.copy .c2 path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s ease-out .1s; }
+.copy.ok .c1 { transform: scale(.3) rotate(-40deg); opacity: 0; }
+.copy.ok .c2 { transform: none; opacity: 1; }
+.copy.ok .c2 path { stroke-dashoffset: 0; }
+.copy.err { animation: shake .4s cubic-bezier(.36,.07,.19,.97); }
+@keyframes shake { 15%, 55%, 90% { transform: translateX(-5px); } 35%, 75% { transform: translateX(5px); } }
+
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 140; display: flex; align-items: center; gap: 10px; max-width: min(92vw, 420px); padding: 12px 8px 12px 16px; border-radius: 16px; background: #2b2833; color: var(--text); font-size: 14.5px; font-weight: 600; box-shadow: 0 14px 34px rgba(32,10,84,.65); transform: translate(-50%, 24px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease-out, visibility 0s .35s; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.toast button { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; flex: none; }
+.toast button:hover { background: rgba(255,255,255,.1); color: #ffffff; }
+.toast button svg { width: 16px; height: 16px; }
+
+.cfs { position: fixed; inset: 0; z-index: 150; pointer-events: none; overflow: hidden; }
+.cf { position: absolute; left: 0; top: 0; width: 8px; height: 12px; border-radius: 2px; will-change: transform, opacity; }
+.cf.r { width: 9px; height: 9px; border-radius: 50%; }
+
+.sk { position: absolute; inset: 0; z-index: 3; background: #1c1a21; overflow: hidden; pointer-events: none; transition: opacity .45s ease-out; }
+.sk.out { opacity: 0; }
+.sk::before, .sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, rgba(186,156,255,0) 0%, rgba(186,156,255,.02) 12.5%, rgba(186,156,255,.07) 25%, rgba(186,156,255,.13) 37.5%, rgba(186,156,255,.16) 50%, rgba(186,156,255,.13) 62.5%, rgba(186,156,255,.07) 75%, rgba(186,156,255,.02) 87.5%, rgba(186,156,255,0) 100%); animation: skmove 2.4s ease-in-out infinite; }
+.sk::after { animation-duration: 3.7s; animation-delay: -1.3s; opacity: .6; }
+@keyframes skmove { to { transform: translateX(100%); } }
+.revealed img { animation: imgin .55s ease-out; }
+@keyframes imgin { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+.shimmer { background: linear-gradient(100deg, #ba9cff 0%, #ba9cff 38%, #c0a4ff 41.5%, #cbb4ff 45%, #dccbff 48.5%, #efe6ff 52%, #dccbff 55.5%, #cbb4ff 59%, #c0a4ff 62.5%, #ba9cff 66%, #ba9cff 100%) 0 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+
+.head h2 { flex-wrap: wrap; column-gap: .28em; line-height: 1.25; }
+.w { flex: none; display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.wi { display: inline-block; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tile.tilt, .tile.tilt:hover, .spot.tilt, .spot.tilt:hover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform .18s ease-out; }
+  .tile.tilt:hover, .spot.tilt:hover { --ty: -3px; }
+  .tiles .tile .ic { transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  .tiles:hover .tile:not(:hover) { opacity: .72; }
+  .tiles:hover .tile:not(:hover) .ic { transform: scale(.92); }
+  .tiles .tile:hover .ic { transform: scale(1.08) translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status .sw { transition: transform .5s cubic-bezier(.7,0,.2,1), opacity .4s ease-out; }
+  .status[data-s="1"] .sw.a { transform: translateY(-110%); opacity: 0; }
+  .status[data-s="1"] .sw.b { transform: none; opacity: 1; }
+  .menu { transform-origin: 28px 0; opacity: 0; transform: translateY(-6px) scale(.9); clip-path: inset(0 52% 74% 0 round 14px); transition: opacity .2s ease-out, transform .28s cubic-bezier(.2,.8,.2,1), clip-path .3s cubic-bezier(.2,.8,.2,1); }
+  .menu.open { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 18px); }
+  .menu > * { opacity: 0; transform: translateY(-4px); transition: opacity .2s ease-out, transform .25s ease-out; }
+  .menu.open > * { opacity: 1; transform: none; }
+  .menu.open > *:nth-child(1) { transition-delay: .04s; } .menu.open > *:nth-child(2) { transition-delay: .07s; } .menu.open > *:nth-child(3) { transition-delay: .1s; }
+  .menu.open > *:nth-child(4) { transition-delay: .13s; } .menu.open > *:nth-child(5) { transition-delay: .16s; } .menu.open > *:nth-child(6) { transition-delay: .19s; }
+  .menu.open > *:nth-child(7) { transition-delay: .22s; } .menu.open > *:nth-child(8) { transition-delay: .25s; }
+  .pill .ck { transition: width .25s cubic-bezier(.2,.7,.2,1), margin-right .25s, opacity .2s; }
+  .pill .ck path { transition: stroke-dashoffset .3s ease-out .08s; }
+  .shimmer { animation: shim 6s ease-in-out infinite; }
+  @keyframes shim { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .js .num.rv { transform: scale(.9) translateY(10px); transition: opacity .35s ease-out, transform .55s cubic-bezier(.34,1.56,.64,1); transition-delay: var(--d, 0s); }
+  .js .num.rv.in { transform: none; }
+  .js .wi { transform: translateY(108%); transition: transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js .in .wi, .js .wi.in { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { -webkit-text-fill-color: currentColor; background: none; color: var(--lav); }
+  .sk::before, .sk::after, .revealed img, .like[aria-pressed="true"] svg { animation: none; }
+  .copy.err { animation: none; }
+  .role .det, .role .det li, .toast { transition: none; }
+}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -376,6 +505,8 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
     <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5L10 9.5z"/></symbol>
     <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
     <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2-2 2.5-2.5z"/></symbol>
@@ -384,15 +515,26 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 
 <header class="top" id="topbar">
     <div class="wrap">
-      <a class="loc" href="#top">
+      <div class="locwrap">
+        <button class="loc" id="menuBtn" type="button" aria-expanded="false" aria-controls="navmenu">
         <svg class="i pin"><use href="#i-pin"/></svg>
         <span><b>Faiz Qureshi <svg class="i"><use href="#i-down"/></svg></b><small>Mumbai, Maharashtra</small></span>
-      </a>
+      </button>
+        <nav class="menu" id="navmenu" aria-label="Jump to a section" hidden>
+          <a href="#top"><svg class="i"><use href="#i-pin"/></svg>Top</a>
+          <a href="#work"><svg class="i"><use href="#i-work"/></svg>Work</a>
+          <a href="#roles"><svg class="i"><use href="#i-roles"/></svg>Roles</a>
+          <a href="#certs"><svg class="i"><use href="#i-cert"/></svg>Certificates</a>
+          <a href="#wins"><svg class="i"><use href="#i-trophy"/></svg>Wins</a>
+          <a href="#edu"><svg class="i"><use href="#i-edu"/></svg>Education</a>
+          <a href="#contact"><svg class="i"><use href="#i-mail"/></svg>Contact</a>
+        </nav>
+      </div>
       <nav class="top-nav" aria-label="Sections">
         <a href="#work">Work</a><a href="#roles">Roles</a><a href="#certs">Certificates</a><a href="#wins">Wins</a><a href="#edu">Education</a><a href="#contact">Contact</a>
       </nav>
       <div class="top-right">
-        <span class="status"><i class="dot"></i><span class="t">Open to roles</span></span>
+        <span class="status" data-s="0"><i class="dot"></i><span class="t swap"><span class="sw a">Open to roles</span><span class="sw b" aria-hidden="true">Let's talk</span></span></span>
         <button class="avatar" id="openProfile" type="button" aria-haspopup="dialog" aria-controls="profile" aria-label="Open Faiz's profile" style="--img:url(img/faiz-avatar.jpg)"></button>
       </div>
     </div>
@@ -401,7 +543,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 <div class="band">
   <main id="top" class="wrap">
     <div class="hero">
-      <div class="hand hi">hi, I'm Faiz</div>
+      <div class="hand hi shimmer">hi, I'm Faiz</div>
       <h1 class="hl disp"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From Finance Bro to Marketing Girlie</span>
         <span class="hl-anim" aria-hidden="true">
           <span class="hl-pills"><span class="p p1">From</span><span class="p p2">Finance</span><span class="p p3">Bro</span></span>
@@ -510,48 +652,48 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
         <div class="cover"><b class="disp">District</b><span class="badge">Oct to Nov 2026</span></div>
         <div class="rb">
           <h3>Sports Marketing Intern</h3><div class="meta">Where strategy meets the ticket queue: getting campaigns out the door and finding out what makes people show up.</div>
-          <ul>
+          <div class="det"><div class="detin"><ul>
             <li>Supported campaigns end to end across social, design, CRM and client management, overseeing sell-through, visitor profiling and reporting to drive ticket sales.</li>
             <li>Led vendor coordination for online activations: digital ads, meme and Reddit seeding. Negotiated prices and locked scopes of work.</li>
-          </ul>
-          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+          </ul></div></div>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i plus"><use href="#i-plus"/></svg></button>
         </div>
       </article>
       <article class="role r2" data-cat="strategy">
         <div class="cover"><b class="disp">Aptia Group</b><span class="badge">Feb to Oct 2026</span></div>
         <div class="rb">
           <h3>Strategy and Innovation Intern</h3><div class="meta">Where I learned that a clean process is a product too: structured problem-solving, with the user in mind.</div>
-          <ul>
+          <div class="det"><div class="detin"><ul>
             <li><b>System validation.</b> Led 3 regression test cycles, flagged error-prone areas in the system logic and deployed optimised builds that cut operational errors.</li>
             <li><b>Process innovation.</b> Redesigned the Bereavement claims process and restructured the page-level workflow logic, removing duplicate and unprocessed requests.</li>
             <li><b>UX and service delivery.</b> Gated the Continue action behind successful field checks, which removed a root cause of user errors in a live process.</li>
-          </ul>
-          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+          </ul></div></div>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i plus"><use href="#i-plus"/></svg></button>
         </div>
       </article>
       <article class="role r3" data-cat="esg">
         <div class="cover"><b class="disp">SG Analytics</b><span class="badge">Apr 2024 to Jan 2025</span></div>
         <div class="rb">
           <h3>Senior Analyst, ESG Services</h3><div class="meta">Where I learned that research scales when the process does: analytical rigour, a clear SOP and a bit of automation.</div>
-          <ul>
+          <div class="det"><div class="detin"><ul>
             <li>Worked on an ESG analytics initiative with a Copenhagen-based fintech startup, improving LLM reliability by reducing AI hallucinations.</li>
             <li>Assessed companies across industries on 60+ qualitative and quantitative ESG metrics, and screened them negatively across indices.</li>
             <li>Wrote an integrated SOP and a structured research pipeline, so the research ran faster and more consistently.</li>
             <li>Implemented a Python-based integration for pre-research that cut turnaround by about 40%.</li>
-          </ul>
-          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+          </ul></div></div>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i plus"><use href="#i-plus"/></svg></button>
         </div>
       </article>
       <article class="role r4" data-cat="esg">
         <div class="cover"><b class="disp">Morningstar</b><span class="badge">Feb 2022 to Oct 2023</span></div>
         <div class="rb">
           <h3>Research Associate 1, Morningstar India</h3><div class="meta">Where I learned how companies really make their money, one filing at a time.</div>
-          <ul>
+          <div class="det"><div class="detin"><ul>
             <li>Reviewed corporate filings across 6 sectors for EU Taxonomy eligibility and climate change mitigation and adaptation alignment, to work out how much of a company's revenue is green.</li>
             <li>Produced 500+ ESG research reports in 20 months, mapping company activities to the EU Taxonomy's environmental objectives.</li>
             <li>Worked with cross-functional teams on better data collection frameworks and process improvements.</li>
-          </ul>
-          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i"><use href="#i-right"/></svg></button>
+          </ul></div></div>
+          <button class="more" type="button" aria-expanded="false"><span>View details</span> <svg class="i plus"><use href="#i-plus"/></svg></button>
         </div>
       </article>
     </div>
@@ -641,6 +783,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
       <a class="btn-line" href="https://www.linkedin.com/in/faizahmed-qureshi" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <div class="addr">faizqureshi635@gmail.com · linkedin.com/in/faizahmed-qureshi</div>
+    <button class="copy" id="copyMail" type="button"><span class="icn"><svg class="i c1" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i c2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span><span class="lbl">Copy email</span></button>
   </div>
 
   <footer class="foot">
@@ -697,6 +840,8 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
     <button class="vbtn" id="vnext" type="button">Next</button>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tmsg"></span><button type="button" aria-label="Dismiss"><svg class="i"><use href="#i-x"/></svg></button></div>
 
 <script>
 {
@@ -804,6 +949,154 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
   const bar = document.getElementById("topbar");
   const onScroll = () => bar.classList.toggle("solid", window.scrollY > 40);
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+</script>
+<script>
+/* Finesse: micro-interactions. Everything degrades to the plain page if this fails or motion is reduced. */
+{
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* Toast open and close */
+  const toast = $("#toast"), tmsg = $(".tmsg", toast); let toastT;
+  const hideToast = () => { toast.classList.remove("show"); clearTimeout(toastT); };
+  const showToast = msg => {
+    tmsg.textContent = msg; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(hideToast, 3000);
+  };
+  $("button", toast).addEventListener("click", hideToast);
+  toast.addEventListener("mouseenter", () => clearTimeout(toastT));
+  toast.addEventListener("mouseleave", () => { toastT = setTimeout(hideToast, 1800); });
+
+  /* Confetti burst, in the violet family only */
+  const COL = ["#ba9cff", "#824dff", "#5322c4", "#f1eaff", "#d4bfff", "#9b70fc"];
+  let layer;
+  const burst = (x, y, n) => {
+    if (RM || !Element.prototype.animate) return;
+    layer = layer || document.body.appendChild(Object.assign(document.createElement("div"), { className: "cfs" }));
+    for (let i = 0; i < (n || 22); i++) {
+      const p = document.createElement("i"); p.className = "cf" + (Math.random() < .4 ? " r" : "");
+      p.style.background = COL[i % COL.length]; layer.appendChild(p);
+      const a = (-90 + (Math.random() - .5) * 150) * Math.PI / 180, d = 70 + Math.random() * 110;
+      const dx = Math.cos(a) * d, dy = Math.sin(a) * d, rot = (Math.random() - .5) * 720;
+      p.animate([
+        { transform: `translate(${x}px, ${y}px) rotate(0deg) scale(1)`, opacity: 1 },
+        { transform: `translate(${x + dx}px, ${y + dy}px) rotate(${rot * .6}deg) scale(1)`, opacity: 1, offset: .45 },
+        { transform: `translate(${x + dx * 1.15}px, ${y + dy + 120}px) rotate(${rot}deg) scale(.7)`, opacity: 0 }
+      ], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => p.remove();
+    }
+  };
+  const burstAt = (el, n) => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); };
+
+  /* Taxi swap: the status pill rolls between two labels */
+  const status = $(".status");
+  if (!RM && status) setInterval(() => { if (!document.hidden) status.dataset.s = status.dataset.s === "1" ? "0" : "1"; }, 4200);
+
+  /* Dropdown menu morph from the name chip */
+  const mb = $("#menuBtn"), mp = $("#navmenu"); let mt;
+  const openM = () => { clearTimeout(mt); mp.hidden = false; mb.setAttribute("aria-expanded", "true"); requestAnimationFrame(() => requestAnimationFrame(() => mp.classList.add("open"))); };
+  const closeM = back => { mp.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); mt = setTimeout(() => { mp.hidden = true; }, RM ? 0 : 320); if (back) mb.focus(); };
+  mb.addEventListener("click", () => (mb.getAttribute("aria-expanded") === "true" ? closeM() : openM()));
+  mp.addEventListener("click", e => { if (e.target.closest("a")) closeM(); });
+  document.addEventListener("click", e => { if (mb.getAttribute("aria-expanded") === "true" && !e.target.closest(".locwrap")) closeM(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mb.getAttribute("aria-expanded") === "true") closeM(true); });
+
+  /* Checkbox check inside filter pills */
+  $$(".pill").forEach(p => p.insertAdjacentHTML("afterbegin", '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg>'));
+
+  /* Like button on work cards */
+  $$("#row-work .poster").forEach(card => {
+    const name = $("h3", card).textContent;
+    const b = document.createElement("button"); b.type = "button"; b.className = "like"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "Mark " + name + " as a favourite");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4.2 4.2 0 0 1 7-3 4.2 4.2 0 0 1 7 3c0 5.6-7 10-7 10z"/></svg>';
+    $(".b", card).appendChild(b);
+    b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); if (on) burstAt(b, 9); });
+  });
+
+  /* Copy email: icon swap, toast, shake on failure */
+  const cp = $("#copyMail");
+  if (cp) {
+    const addr = "faizqureshi635@gmail.com", lbl = $(".lbl", cp); let ct;
+    const copyText = async t => {
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch (e) {}
+      try { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0;top:0;left:0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e) { return false; }
+    };
+    cp.addEventListener("click", async () => {
+      clearTimeout(ct); cp.classList.remove("err", "ok");
+      if (await copyText(addr)) { cp.classList.add("ok"); lbl.textContent = "Copied"; showToast("Email copied. Say something good."); burstAt(cp, 14); }
+      else { void cp.offsetWidth; cp.classList.add("err"); showToast("Couldn't copy that here. Long-press the address above instead."); }
+      ct = setTimeout(() => { cp.classList.remove("ok", "err"); lbl.textContent = "Copy email"; }, 2200);
+    });
+  }
+  const mail = $(".contact .btn-white"); if (mail) mail.addEventListener("click", () => burstAt(mail, 20));
+
+  /* Skeleton loader and reveal for images that are still loading */
+  $$("img").forEach(img => {
+    if (img.complete || RM) return;
+    const host = img.parentElement; if (!host) return;
+    const sk = document.createElement("i"); sk.className = "sk"; sk.setAttribute("aria-hidden", "true"); host.appendChild(sk);
+    const done = () => { host.classList.add("revealed"); sk.classList.add("out"); setTimeout(() => sk.remove(), 500); };
+    img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
+  });
+
+  /* 3D tilt on tiles and spotlight cards */
+  if (FINE && !RM) $$(".tile, .spot").forEach(el => {
+    el.classList.add("tilt"); let raf = 0;
+    el.addEventListener("pointermove", e => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty("--ry", (px * 12).toFixed(2) + "deg"); el.style.setProperty("--rx", (-py * 12).toFixed(2) + "deg");
+      });
+    });
+    el.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+  });
+
+  /* Text reveal: split section headings into words */
+  $$(".head h2, .contact h2").forEach(h => {
+    let i = 0;
+    [...h.childNodes].forEach(n => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"); w.className = "w"; const wi = document.createElement("span"); wi.className = "wi"; wi.style.setProperty("--i", i++); wi.textContent = t; w.appendChild(wi); frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    });
+    h.dataset.rvw = "1";
+  });
+
+  /* Number pop in and count-up */
+  const countUp = el => {
+    const m = el.textContent.trim().match(/^(~?)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m || RM) return;
+    const to = parseFloat(m[2]), dec = (m[2].split(".")[1] || "").length;
+    if (to < 9 && !dec) return;
+    const t0 = performance.now(), dur = 1300;
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = m[1] + (to * e).toFixed(dec) + m[3];
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = m[1] + to.toFixed(dec) + m[3];
+    };
+    el.textContent = m[1] + (0).toFixed(dec) + m[3]; requestAnimationFrame(tick);
+  };
+
+  /* Scroll reveal */
+  const targets = [];
+  $$(".head p, .note h3, .note p, .contact p, .contact .acts, .grp > h3, .offer").forEach(el => { el.classList.add("rv"); targets.push(el); });
+  $$(".num").forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", (i % 4) * .08 + "s"); targets.push(el); });
+  $$("[data-rvw]").forEach(el => targets.push(el));
+  const reveal = el => {
+    el.classList.add("in");
+    if (el.classList.contains("num")) { const b = $("b", el); countUp(b); if (b.textContent.trim() === "1st") setTimeout(() => burstAt(b, 18), 450); }
+  };
+  if (RM || !("IntersectionObserver" in window)) targets.forEach(el => el.classList.add("in"));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { threshold: .2, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(el => io.observe(el));
+  }
 }
 </script>
 </body>
