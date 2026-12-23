@@ -90,6 +90,11 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 .top-nav { display: none; gap: 2px; }
 .top-nav a { font-size: 14px; font-weight: 600; text-decoration: none; color: #d0c8e2; padding: 8px 12px; border-radius: 999px; }
 .top-nav a:hover { color: #ffffff; background: rgba(255,255,255,.08); }
+/* Inline section links only when the bar has room; below that the name opens the menu */
+.loc b, .loc small { white-space: nowrap; }
+@media (min-width: 1140px) { .top-nav { display: flex; } }
+@media (min-width: 760px) and (max-width: 1139px) { .top .wrap { gap: 16px; } }
+
 
 .hero { overflow-x: clip; position: relative; text-align: center; padding: 26px 0 4px; display: grid; justify-items: center; }
 .hero .hi { font-size: 30px; transform: rotate(-4deg); margin-bottom: 8px; }
@@ -344,7 +349,6 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 @media (min-width: 760px) {
   .wrap { padding: 0 28px; }
   .row, .pills { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
-  .top-nav { display: flex; }
   .tiles { grid-template-columns: repeat(6, minmax(0,1fr)); }
   .hero { padding-top: 40px; }
     .nums { grid-template-columns: repeat(4, minmax(0,1fr)); }
@@ -434,7 +438,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 .cf { position: absolute; left: 0; top: 0; width: 8px; height: 12px; border-radius: 2px; will-change: transform, opacity; }
 .cf.r { width: 9px; height: 9px; border-radius: 50%; }
 
-.sk { position: absolute; inset: 0; z-index: 3; background: #1c1a21; overflow: hidden; pointer-events: none; transition: opacity .45s ease-out; }
+.sk { position: absolute; inset: 0; z-index: 1; background: #1c1a21; overflow: hidden; pointer-events: none; transition: opacity .45s ease-out; }
 .sk.out { opacity: 0; }
 .sk::before, .sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, rgba(186,156,255,0) 0%, rgba(186,156,255,.02) 12.5%, rgba(186,156,255,.07) 25%, rgba(186,156,255,.13) 37.5%, rgba(186,156,255,.16) 50%, rgba(186,156,255,.13) 62.5%, rgba(186,156,255,.07) 75%, rgba(186,156,255,.02) 87.5%, rgba(186,156,255,0) 100%); animation: skmove 2.4s ease-in-out infinite; }
 .sk::after { animation-duration: 3.7s; animation-delay: -1.3s; opacity: .6; }
@@ -1231,10 +1235,14 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
   /* Skeleton loader and reveal for images that are still loading */
   $$("img").forEach(img => {
     if (img.complete || RM) return;
-    const host = img.parentElement; if (!host) return;
+    const host = img.parentElement; if (!host || !img.offsetParent) return;
+    /* Only cover the image's own box: skip hosts that aren't positioned, so a shimmer can never cover the page */
+    if (getComputedStyle(host).position === "static") return;
     const sk = document.createElement("i"); sk.className = "sk"; sk.setAttribute("aria-hidden", "true"); host.appendChild(sk);
-    const done = () => { host.classList.add("revealed"); sk.classList.add("out"); setTimeout(() => sk.remove(), 500); };
+    let gone = false;
+    const done = () => { if (gone) return; gone = true; host.classList.add("revealed"); sk.classList.add("out"); setTimeout(() => sk.remove(), 500); };
     img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
+    setTimeout(done, 6000);
   });
 
   /* 3D tilt on tiles and spotlight cards */
