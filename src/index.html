@@ -224,6 +224,7 @@ mark { background: rgba(186,156,255,.3); color: inherit; padding: .08em .25em; m
 .role .cover { position: relative; aspect-ratio: 16 / 8; display: flex; align-items: flex-end; padding: 14px; background: var(--img, none) center/cover, var(--g); overflow: hidden; }
 .role .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.024) 43.1%, rgba(0,0,0,0.086) 51.2%, rgba(0,0,0,0.174) 59.4%, rgba(0,0,0,0.275) 67.5%, rgba(0,0,0,0.376) 75.6%, rgba(0,0,0,0.464) 83.8%, rgba(0,0,0,0.526) 91.9%, rgba(0,0,0,0.55) 100%); }
 .role .cover b { position: relative; z-index: 1; font-size: 36px; }
+.role .cover.lg b { font-size: 30px; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
 .role .cover .badge { top: 12px; left: auto; right: 12px; bottom: auto; z-index: 1; background: rgba(0,0,0,.45); }
 .role .rb { padding: 14px 16px 16px; display: grid; gap: 6px; }
 .role h3 { font-size: 16.5px; font-weight: 700; }
@@ -746,7 +747,7 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
         <div class="cv cv-clasico"><small>Kolkata · 25 Nov</small><b>El<span>Clasico</span>Legends</b></div>
         <video src="img/elclasico-loop.mp4" muted loop playsinline preload="none" aria-label="El Clasico Legends promo edit loop"></video>
         <span class="live"><i></i>Loop</span>
-        <div class="rt"><span class="tag">Salt Lake Stadium</span><h4>El Clasico Legends</h4><p>Four promo edits: a VHS rewind, a split-screen rivalry cut, a black and white captain's story, and a Kolkata matchday trailer.</p></div>
+        <div class="rt"><span class="tag">Salt Lake Stadium</span><h4>El Clasico Legends</h4><p>Four promo edits: a VHS rewind, a split-screen rivalry cut, a black and white captain's story, and a Kolkata matchday trailer. The loop has a few of my favourite moments from them.</p></div>
       </article>
       <article class="reel">
         <div class="cv"><img loading="lazy" decoding="async" src="img/f1sim-poster.webp" alt=""></div>
@@ -837,7 +838,7 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
     </div>
     <div class="row" id="row-roles">
       <article class="role r1" data-cat="marketing">
-        <div class="cover"><b class="disp">District</b><span class="badge">Oct to Nov 2026</span></div>
+        <div class="cover lg" style="--img:url(img/role-district.webp)"><b class="disp">District</b><span class="badge">Oct to Nov 2026</span></div>
         <div class="rb">
           <h3>Sports Marketing Intern</h3><div class="meta">My first marketing role. I helped the team get ticket campaigns out and learned what makes people show up.</div>
           <div class="det"><div class="detin"><ul>
@@ -850,7 +851,7 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
         </div>
       </article>
       <article class="role r2" data-cat="strategy">
-        <div class="cover"><b class="disp">Aptia Group</b><span class="badge">Feb to Oct 2026</span></div>
+        <div class="cover lg" style="--img:url(img/role-aptia.webp)"><b class="disp">Aptia Group</b><span class="badge">Feb to Oct 2026</span></div>
         <div class="rb">
           <h3>Strategy and Innovation Intern</h3><div class="meta">Where I learned that a clean process is a product too: structured problem-solving, with the user in mind.</div>
           <div class="det"><div class="detin"><ul>
@@ -862,7 +863,7 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
         </div>
       </article>
       <article class="role r3" data-cat="esg">
-        <div class="cover"><b class="disp">SG Analytics</b><span class="badge">Apr 2024 to Jan 2025</span></div>
+        <div class="cover lg" style="--img:url(img/role-sga.webp)"><b class="disp">SG Analytics</b><span class="badge">Apr 2024 to Jan 2025</span></div>
         <div class="rb">
           <h3>Senior Analyst, ESG Services</h3><div class="meta">Where I learned that research scales when the process does: analytical rigour, a clear SOP and a bit of automation.</div>
           <div class="det"><div class="detin"><ul>
@@ -875,7 +876,7 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
         </div>
       </article>
       <article class="role r4" data-cat="esg">
-        <div class="cover"><b class="disp">Morningstar</b><span class="badge">Feb 2022 to Oct 2023</span></div>
+        <div class="cover lg" style="--img:url(img/role-morningstar.webp)"><b class="disp">Morningstar</b><span class="badge">Feb 2022 to Oct 2023</span></div>
         <div class="rb">
           <h3>Research Associate 1, Morningstar India</h3><div class="meta">Where I learned how companies really make their money, one filing at a time.</div>
           <div class="det"><div class="detin"><ul>
@@ -919,9 +920,10 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
       <button class="pill" type="button" aria-pressed="false" data-f="academic">Academic</button>
     </div>
     <div class="row" id="row-wins">
-      <article class="winc g1" data-cat="case"><div class="art"><b class="disp">1st</b></div><div class="wb"><h3>XLRI Fulcrum Case Competition</h3><p>First place in 2025, with my team.</p></div></article>
+      <article class="winc g1" data-cat="case"><button class="art" type="button" data-gallery="wins" data-index="0" aria-label="Open XLRI Fulcrum winner post and certificate"><img decoding="async" src="img/xlri-winner.webp" alt="XLRI Fulcrum 2025 winner post for Team Sinnoh" loading="lazy" style="object-position:50% 40%"></button><div class="wb"><h3>XLRI Fulcrum Case Competition</h3><p>First place in 2025, with my team.</p></div></article>
+      <article class="winc g4" data-cat="case"><button class="art" type="button" data-gallery="wins" data-index="2" aria-label="Open NMIMS CareXcellence certificate"><img decoding="async" src="img/nmims-cert.webp" alt="NMIMS CareXcellence 2025 finalist certificate" loading="lazy"></button><div class="wb"><h3>NMIMS CareXcellence 2025</h3><p>National finalists in the healthcare case competition at SBM, NMIMS Mumbai.</p></div></article>
       <article class="winc g2" data-cat="sport"><button class="art" type="button" data-gallery="certs" data-index="6" aria-label="Open Futsal 2025 certificate"><img decoding="async" src="img/futsal.webp" alt="Futsal 2025 certificate" loading="lazy"></button><div class="wb"><h3>Futsal 2025 winner</h3><p>SIMSREE football tournament. Our team won it.</p></div></article>
-      <article class="winc g3" data-cat="sport"><div class="art"><b class="disp sm">Runner<br>up</b></div><div class="wb"><h3>Futsal 2026</h3><p>We came second this time.</p></div></article>
+      <article class="winc g3" data-cat="sport"><button class="art" type="button" data-gallery="wins" data-index="3" aria-label="Open Futsal 2026 runner-up medal photo"><img decoding="async" src="img/futsal-2026.webp" alt="Futsal 2026 runner-up medal" loading="lazy"></button><div class="wb"><h3>Futsal 2026</h3><p>We came second this time.</p></div></article>
       <article class="winc g5" data-cat="academic"><button class="art" type="button" data-gallery="certs" data-index="5" aria-label="Open P. V. Subramanian Award certificate"><img decoding="async" src="img/pvaward-1.webp" alt="P. V. Subramanian Award certificate" loading="lazy"></button><div class="wb"><h3>Rank 1, B.F.M. 2021</h3><p>9.95 GPA and the P. V. Subramanian Award.</p></div></article>
     </div>
     <button class="explore" type="button" data-expand="#row-wins" data-label="achievements">Explore all achievements <svg class="i"><use href="#i-right"/></svg></button>
@@ -1063,6 +1065,12 @@ html.sp-on .hl-anim,html.sp-on .hl-pills .p,html.sp-on .hl-big .l,html.sp-on .he
       ["img/powerbi-1.webp", "Power BI Essential Training, LinkedIn Learning, Sep 2025"],
       ["img/pvaward-1.webp", "P. V. Subramanian Award, Vivek College of Commerce, Jan 2022"],
       ["img/futsal.webp", "Futsal 2025 certificate of achievement, SIMSREE"]
+    ]},
+    wins: { title: "Achievements", items: [
+      ["img/xlri-winner.webp", "XLRI Fulcrum 2025 winners, Team Sinnoh"],
+      ["img/xlri-cert.webp", "XLRI Fulcrum 2025 certificate of recognition"],
+      ["img/nmims-cert.webp", "NMIMS CareXcellence 2025, finalist certificate"],
+      ["img/futsal-2026.webp", "Futsal 2026 runner-up medal, SIMSREE"]
     ]}
   };
   const viewer = document.getElementById("viewer"), vimg = document.getElementById("vimg"),
